@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English</title>
+<meta name="claude:search" content="自分専用の英語の単語帳。英語か日本語を一つ入れると、意味・読み方・型・例文・注意事項・場面（朝の支度、ごはん、寝る前など）をAIが埋めて登録する。場面ごとにまとめて見られ、今週練習する場面を決めるとそのカードを毎日の復習の先頭に出す。よく使う表現を優先して1日10件までにしぼった今日の復習（英語を隠して日本語から言う練習ができ、「答えを見る」で表示）、よく言う順、型ごとに並べ替え、今日使った（1日1回まで）・復習した・編集・削除ができる。フラッシュカードや語彙ノートに近い道具。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#111,#eceef1);--sub:light-dark(#5b5f66,#a3a8b0);--line:light-dark(#d3d5d9,#33363b);--acc:#ff4f00;--acc2:light-dark(#c23c00,#ff7a3d);--ok:light-dark(#1f7a3a,#5fd07f);--warn:light-dark(#9a6a00,#f0c050)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Geist",system-ui,sans-serif;overflow-x:clip}
+.en,h1,.num{font-family:"Geist","Noto Sans JP",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+h1{font-size:20px;line-height:1.2;margin:0;font-weight:600;letter-spacing:.02em}
+.stats{display:flex;gap:20px;flex-wrap:wrap}
+.stat b{display:block;font-size:28px;line-height:1.1;font-family:"Geist",sans-serif;font-weight:600}
+.stat span{font-size:13px;color:var(--sub)}
+.stat.hot b{color:var(--acc2)}
+#add{background:var(--ink);color:var(--bg);border-radius:14px;padding:16px;display:grid;gap:10px}
+#add label{font-size:14px;opacity:.8}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 260px;font-size:18px;padding:12px 14px;border-radius:10px;border:0;background:var(--bg);color:var(--ink);min-height:48px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.del{color:var(--acc2)}
+button:disabled{opacity:.5;cursor:default}
+#msg{font-size:14px;min-height:1.4em}
+#preview{margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 10px}
+.tabs{display:flex;gap:4px;overflow-x:auto;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.tabs button{border:0;background:none;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#search{flex:1 1 200px;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid light-dark(#d9b200,#8a7300);background:light-dark(#fff3a6,#4a3f00);color:light-dark(#111,#fff6c2);min-height:44px}
+#search::placeholder{color:light-dark(#6b5c00,#d9c870)}
+.sbox{display:flex;gap:6px;flex:1 1 280px}
+.sbox #sGo{flex:0 0 auto;min-width:72px}
+.sopt{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px;cursor:pointer}
+.sopt input{width:20px;height:20px;margin:0}
+.tabs.off button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.chip.due{border-color:var(--acc);color:var(--acc2)}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.grp{grid-column:1/-1;font-weight:700;font-size:15px;margin:14px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.grp span{font-weight:400;color:var(--sub);font-size:13px;margin-left:6px}
+.kbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kbar span{margin-right:auto;font-size:14px;color:var(--sub)}
+.kbar button{font-size:14px}
+.kgrp{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0}
+.kgrp summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ar nm ct" "ar pv pv";gap:2px 12px;align-items:center;padding:14px 16px;min-height:56px;cursor:pointer}
+.kgrp summary::-webkit-details-marker{display:none}
+.kgrp summary::before{content:"";grid-area:ar;width:10px;height:10px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg);transition:transform .15s}
+.kgrp[open] summary::before{transform:rotate(45deg)}
+.kgrp[open] summary{border-bottom:1px solid var(--line)}
+.kname{grid-area:nm;font-family:"Geist","Noto Sans JP",sans-serif;font-weight:600;font-size:18px;line-height:1.3}
+.kcount{grid-area:ct;font-weight:600;font-size:15px;min-width:2.2em;text-align:center;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.kprev{grid-area:pv;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--sub)}
+.kprev .more{color:var(--acc2)}
+.kbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;padding:12px}
+.kbody .card{background:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.card .en{font-size:21px;font-weight:600;line-height:1.3}
+.fix{display:grid;gap:2px;font-size:15px}
+.fx-lab{font-size:12px;color:var(--sub)}
+.fx-orig{color:var(--sub)}
+.fx-del{color:light-dark(#d10000,#ff6b6b);text-decoration:line-through;text-decoration-thickness:2px}
+.fx-add{background:none;color:light-dark(#d10000,#ff6b6b);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.yomi{color:var(--acc2);font-size:15px}
+.yomi b{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.ja{font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--sub)}
+.lv-未定着{border-color:var(--acc);color:var(--acc2)}.lv-練習中{border-color:var(--warn);color:var(--warn)}.lv-定着{border-color:var(--ok);color:var(--ok)}
+.kata{font-size:14px;font-family:"Geist","Noto Sans JP",sans-serif}
+.ex{font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+.ex i{font-style:normal;color:var(--sub)}
+.note{font-size:13.5px;color:var(--sub)}
+.dates{font-size:12.5px;color:var(--sub)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.acts button{font-size:14px;padding:6px 12px}
+.acts button.rev{border-color:var(--acc);color:var(--acc2)}
+.acts button.used{border-color:var(--ok);color:var(--ok)}
+.acts button.used:disabled{opacity:.6;cursor:default}
+.chip.used{border-color:var(--ok);color:var(--ok)}
+.chip.imp{border-color:var(--acc);color:var(--acc2);font-weight:600}
+.chip.sit{border-color:var(--ink);color:var(--ink)}
+.chip.wk{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.wkbox{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.wkbox select{font-weight:600;color:var(--ink)}
+.kgrp.now{border:2px solid var(--acc)}
+.know{font-size:12.5px;font-weight:600;color:#fff;background:var(--acc);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.tnote{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:6px 0;font-size:14px;color:var(--sub)}
+.tnote button{font-size:14px}
+.qja{font-size:20px;font-weight:600;line-height:1.4}
+.reveal{width:100%;min-height:120px;border:2px dashed var(--acc);border-radius:12px;background:light-dark(#fff4ee,#2a1a12);color:var(--acc2);font-size:19px;font-weight:700;display:grid;place-content:center;gap:4px;touch-action:manipulation}
+.reveal small{font-size:13px;font-weight:400;color:var(--sub)}
+.hbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--sub);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+#toTop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;min-height:48px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);border:0;box-shadow:0 4px 14px #0004;font-weight:600}
+body{padding-bottom:84px}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{padding:18px;display:grid;gap:10px}
+dialog h2{margin:0;font-size:20px}
+.f{display:grid;gap:3px}
+.f span{font-size:13px;color:var(--sub)}
+.f input,.f textarea,.f select{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.f textarea{min-height:60px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.scenes{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:15px}
+.scenes label{display:flex;gap:4px;align-items:center;min-height:32px}
+footer{margin-top:28px;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details li{font-size:14px}
+#mdbox{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;display:none}
+.pnav{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;overflow-x:auto}
+.pnav button{flex:1 1 0;border:0;background:none;white-space:nowrap;font-weight:600}
+.pnav button[aria-current=page]{background:var(--acc);color:#fff}
+.pg{display:none}
+body[data-page=gram] #pGram,body[data-page=vid] #pVid{display:grid;gap:10px}
+body[data-page=gram] :is(#add,.bar,#list,footer),body[data-page=vid] :is(#add,.bar,#list,footer){display:none}
+.pg h2{font-size:18px;margin:14px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.pg p{margin:0}
+.pg .sub{font-size:13.5px;color:var(--sub)}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px;font-size:15px}
+.smap{display:flex;flex-wrap:wrap;gap:6px}
+.smap span{display:grid;text-align:center;border-radius:10px;padding:6px 10px;background:var(--bg);font-family:"Geist",sans-serif;font-size:17px;font-weight:600}
+.smap small{font-size:11.5px;font-weight:400;color:var(--sub);font-family:"Noto Sans JP",sans-serif}
+.gidx{display:flex;flex-wrap:wrap;gap:6px}
+.gidx button{font-size:14px;padding:6px 12px;min-height:40px}
+.gbar{display:flex;gap:8px;justify-content:flex-end}
+.gbar button{font-size:14px}
+details.gt{padding:0;border-radius:14px}
+.gt summary{list-style:none;padding:12px 16px;min-height:56px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.gt summary::-webkit-details-marker{display:none}
+.gt summary b{font-size:18px}
+.gt summary .ruby{font-size:12.5px;font-weight:400;color:var(--sub)}
+.gt summary .one{flex-basis:100%;font-size:14.5px;font-weight:400;color:var(--sub)}
+.gt[open] summary{border-bottom:1px solid var(--line)}
+.gbody{padding:12px 16px 16px;display:grid;gap:10px;font-size:15px}
+.gex,.home{border-left:3px solid var(--acc);padding:4px 0 4px 10px;display:grid;gap:2px}
+.gex .e,.home .e{font-family:"Geist","Noto Sans JP",sans-serif;font-size:18px;font-weight:500}
+.gex .e b{color:var(--acc2);text-decoration:underline;text-underline-offset:3px}
+.gex .j,.home .j{font-size:13.5px;color:var(--sub)}
+.home{background:light-dark(#fff4ee,#2a1a12);border-radius:0 10px 10px 0}
+.glab{display:block;font-size:12.5px;font-weight:700;color:var(--sub)}
+.gvl{justify-self:start;font-size:14px;border-color:var(--acc);color:var(--acc2)}
+.vhead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;margin-top:6px}
+.vhead h2{border:0;margin:0;padding:0}
+.vlinks{display:flex;flex-wrap:wrap;gap:8px}
+.vlinks a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.vbody h4{margin:4px 0 0;font-size:15.5px}
+.vbody ul,.vbody ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.vbody li{font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div style="display:grid;gap:6px"><h1>English</h1><label class="wkbox">今週の場面<select id="wSit"></select></label></div>
+  <div class="stats">
+    <div class="stat hot"><b class="num" id="sToday">–</b><span>今日の復習</span></div>
+    <div class="stat"><b class="num" id="sAll">–</b><span>登録数</span></div>
+    <div class="stat"><b class="num" id="sDone">–</b><span>定着</span></div>
+  </div>
+</header>
+
+<nav class="pnav" aria-label="ページ"><button type="button" data-p="main" aria-current="page">単語帳</button><button type="button" data-p="gram" aria-current="false">文法のことば</button><button type="button" data-p="vid" aria-current="false">動画まとめ</button></nav>
+
+<section id="add" aria-label="追加">
+  <label for="q">英語か日本語を一つ入れると、意味・読み方・型・例文などを自動で埋めます</label>
+  <div class="row">
+    <input id="q" autocomplete="off" placeholder="例：Wash your hands. ／ 手を洗って">
+    <select id="qScene" aria-label="場面"><option value="">場面はおまかせ</option></select>
+    <button class="pri" id="qGo">追加する</button>
+  </div>
+  <div id="msg" role="status"></div>
+</section>
+
+<div class="bar">
+  <div class="tabs" role="group" aria-label="並べ方">
+    <button data-v="today" aria-pressed="true">今日の復習</button>
+    <button data-v="sit" aria-pressed="false">場面ごと</button>
+    <button data-v="freq" aria-pressed="false">よく言う順</button>
+    <button data-v="kata" aria-pressed="false">型ごと</button>
+    <button data-v="all" aria-pressed="false">新しい順</button>
+  </div>
+  <div class="sbox">
+    <input id="search" type="search" placeholder="英語か意味で検索" aria-label="検索" enterkeyhint="search" autocomplete="off">
+    <button id="sGo" class="pri" type="button">検索</button>
+  </div>
+  <label class="sopt"><input type="checkbox" id="sWide">例文・備考も探す</label>
+  <select id="fSit" aria-label="場面でしぼる"><option value="">場面すべて</option></select>
+  <select id="fKind" aria-label="種類"><option value="">種類すべて</option><option>単語</option><option>ブロック</option><option>文法</option></select>
+</div>
+
+<div id="list"><div class="empty">読み込み中です</div></div>
+
+<section id="pGram" class="pg" aria-label="文法のことば"></section>
+<section id="pVid" class="pg" aria-label="動画まとめ"></section>
+
+<footer>
+  <details>
+    <summary>登録ルールといつもの注意</summary>
+    <ul>
+      <li>カードには場面を1つずつ付けています（朝の支度、ごはん、寝る前など15の場面）。「場面ごと」タブで場面別にまとめて見られ、「場面すべて」から一つの場面だけにしぼることもできます</li>
+      <li>上の「今週の場面」を選ぶと、その場面のカードを「今日の復習」の先頭に毎日出します（定着したものと、その日に「復習した」を押したものは除く）。10件の残りの枠に、ほかの復習日が来たカードが入ります。今週の場面はどの端末から開いても同じです</li>
+      <li>追加するとき場面を選ばなければ、AIがいちばん使う場面を1つ選びます。変えたいときは「編集」から直せます</li>
+      <li>同じ意味・ほぼ同じ英語があれば新しい行を作らず、出てきた回数を増やして最後に聞いた日を更新します。型が同じでも中身が違えば別の行にします</li>
+      <li>復習日は登録日の翌日。そのあとは「使った回数」で間隔が決まります（0〜1回→1日後、2回→3日後、3回→7日後、4回以上→14日後）</li>
+      <li>「今日使った」は、自分で実際に使った日に押します。使った回数が1増え、同じ単語は日本時間で1日1回までです。習熟度は使った回数に合わせて上がり、出てきた回数と復習日は変えません</li>
+      <li>「今日の復習」の「復習した」は、使った回数に合わせて復習日だけを進めます。回数と習熟度は変えません</li>
+      <li>習熟度は使った回数で決まります。0〜2回＝未定着、3〜4回＝練習中、5回以上＝定着。定着になると「今日の復習」には出ません</li>
+      <li>「今日の復習」は1日10件までです。復習日が来たものの中から、家族との会話でよく使う表現（大事さ「よく使う」）を先に出します。「ときどき」「たまに」の表現も、待っている日が長くなると順番が回ってきます。「復習した」を押しても次のカードは補充されず、10件終われば今日はおしまいです。もっとやりたい日は「あと5件出す」を押します</li>
+      <li>「今日の復習」では「英語を隠す」をオンにすると、英語・読み方・型・例文・備考を隠して日本語の意味だけを出します。自分で英語を言ってから「答えを見る」を押すと全部見えます。オン・オフはこの端末に覚えておきます</li>
+      <li>大事さはAIが登録のときに決めます（よく使う／ときどき／たまに）。変えたいときは「編集」から直せます</li>
+      <li>読み方は、アメリカ英語で会話のときに実際に言う音をカタカナで書きます。カタカナ英語にはしません。want to はワナ、going to はガナのように縮め、get up early はゲラッパーリのようにつなげます。coffee はカーフィ、tomorrow はタマーロウのように、アメリカ英語の音にします</li>
+        <li>強く言う所は太字、文の終わりの↗は上がり調子、↘は下がり調子です。一般的な言い方が基準なので、場面で変わることもあります（例：Do you want to watch YouTube? → ドゥユワナ<b>ワッチ</b>ユーチューブ↗）。編集画面では太字を **ワッチ** のように ** で囲んで書きます</li>
+      <li>家族（特に子ども）との会話や日常で実際に使う言い方で登録します。硬い言い方を入れたときは、家でのやわらかい言い方に直し、直したところを赤字で見せます</li>
+      <li>例文は型を別の単語で使う例を1つだけ。きつく聞こえる文は備考に「強め」と書き、柔らかい言い方を添えます</li>
+      <li>検索は「検索」ボタンかEnterで実行します。英語・意味・入力した文から、タブに関係なく全体をまとめて探します。英語は単語の頭から一致するものだけ出します。例文や備考も探したいときは「例文・備考も探す」をオンにします。タブを押すか「検索をやめる」で元に戻ります</li>
+      <li>データはGitHubの非公開リポジトリ english-notebook にも保存します。ページを開いたときと、カードを追加・編集・削除したときに同期します。復習の記録はまとめて保存します（ページを閉じたときか、次に開いたとき）。GitHub（Museなど）で直したカードは、ページを開くか「GitHubから読み込む」を押すと入ります。同じカードを両方で直したときは、あとから直したほうが残ります</li>
+      <li>過去の話では過去形にする（come → came、say → said）</li>
+      <li>I のあとの動詞に s を付けない</li>
+      <li>I'm + 〜ing をセットで言う</li>
+    </ul>
+  </details>
+  <div class="row">
+    <button id="ghGo" type="button">GitHubから読み込む</button>
+    <span id="ghMsg" class="note" role="status">GitHub：同期の準備中です</span>
+  </div>
+  <div class="row">
+    <button id="mdCopy">Markdownをコピー（GitHub用）</button>
+    <span id="mdMsg" class="note" role="status"></span>
+  </div>
+  <textarea id="mdbox" readonly aria-label="Markdown"></textarea>
+</footer>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="frm">
+    <h2 id="dlgT">編集</h2>
+    <label class="f"><span>英語</span><input name="en" required></label>
+    <label class="f"><span>入力した文（直す前）</span><input name="input"></label>
+    <label class="f"><span>意味</span><input name="ja"></label>
+    <div class="two">
+      <label class="f"><span>読み方</span><input name="yomi"></label>
+      <label class="f"><span>種類</span><select name="kind"><option>単語</option><option>ブロック</option><option>文法</option></select></label>
+    </div>
+    <label class="f"><span>使い方・型</span><input name="kata"></label>
+    <div class="two">
+      <label class="f"><span>例文</span><input name="ex"></label>
+      <label class="f"><span>例文の意味</span><input name="exJa"></label>
+    </div>
+    <label class="f"><span>備考・注意事項</span><textarea name="note"></textarea></label>
+    <label class="f"><span>場面</span><select name="sit" id="sitSel"></select></label>
+    <div class="two">
+      <label class="f"><span>出典</span><input name="source"></label>
+      <label class="f"><span>出てきた回数</span><input name="count" type="number" min="1" inputmode="numeric"></label>
+    </div>
+    <label class="f"><span>大事さ（今日の復習に出す優先度）</span><select name="imp"><option value="3">よく使う（優先して出す）</option><option value="2">ときどき</option><option value="1">たまに（せりふ・調べた単語など）</option></select></label>
+    <div class="two">
+      <label class="f"><span>習熟度</span><select name="level"><option>未定着</option><option>練習中</option><option>定着</option></select></label>
+      <label class="f"><span>復習日</span><input name="review" type="date"></label>
+      <label class="f"><span>最後に聞いた日</span><input name="last" type="date"></label>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" id="dlgX">閉じる</button>
+      <button type="submit" class="pri" id="dlgOk">保存する</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cdlg">
+  <form method="dialog" style="padding:18px;display:grid;gap:12px">
+    <h2 id="cT">削除しますか？</h2>
+    <p id="cB" style="margin:0"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button value="no">やめる</button>
+      <button value="yes" class="del" id="cOk">削除する</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+const GH="github",GH_OWNER="ysdjtkto-iyokichi",GH_REPO="english-notebook",GH_BRANCH="main";
+const GH_FILES={cards:"data/cards.json",review:"data/review.json",deleted:"data/deleted.json",settings:"data/settings.json"};
+const REVK=["used","usedOn","level","review","revOn"];
+const CK=["id","en","ja","yomi","kind","kata","ex","exJa","note","sit","imp","input","source","count","last","created","upd","scene"];
+function ghOrd(o,keys){const r={};for(const k of keys)if(o[k]!==undefined)r[k]=o[k];for(const k of Object.keys(o).sort())if(!(k in r)&&o[k]!==undefined)r[k]=o[k];return r}
+function ghSplit(row){const c={},v={};for(const k of Object.keys(row)){const x=row[k];if(x===undefined||(k==="scene"&&Array.isArray(x)&&!x.length))continue;if(REVK.includes(k))v[k]=x;else c[k]=x}return {c,v}}
+function ghKey(row){const c=ghSplit(row).c;delete c.upd;return JSON.stringify(ghOrd(c,CK))}
+function serCards(rows){
+  const cs=rows.map(r=>ghOrd(ghSplit(r).c,CK)).sort((a,b)=>String(a.created||"").localeCompare(String(b.created||""))||String(a.id).localeCompare(String(b.id)));
+  return cs.length?"[\n"+cs.map(c=>"  "+JSON.stringify(c)).join(",\n")+"\n]\n":"[]\n";
+}
+function serReview(rows){
+  const rs=[...rows].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  return rs.length?"{\n"+rs.map(r=>"  "+JSON.stringify(r.id)+": "+JSON.stringify(ghOrd(ghSplit(r).v,REVK))).join(",\n")+"\n}\n":"{}\n";
+}
+function serDeleted(ds){
+  const s=[...ds].map(d=>({id:d.id,en:d.en||"",upd:d.upd||""})).sort((a,b)=>a.upd.localeCompare(b.upd)||a.id.localeCompare(b.id));
+  return s.length?"[\n"+s.map(d=>"  "+JSON.stringify(d)).join(",\n")+"\n]\n":"[]\n";
+}
+function serSettings(s){return JSON.stringify({week:s.week||"",upd:s.upd||""},null,2)+"\n"}
+const SITS=["朝の支度","ごはん","お出かけ・送り迎え","遊び","片付け・お願い","お風呂","寝る前","ほめる・励ます","注意・叱る","ケガ・体調","奥さん・家族と","自分の話・仕事","英語で話す","Peppa Pig","そのほか"];
+const LV=["未定着","練習中","定着"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const jstDay=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const lvFromCount=c=>c>=5?"定着":c>=3?"練習中":"未定着";
+const maxLv=(a,b)=>LV[Math.max(LV.indexOf(a),LV.indexOf(b))]||"未定着";
+const gap=c=>c<=1?1:c===2?3:c===3?7:14;
+const newId=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()).replace(/[^a-z0-9]/gi,"");
+
+let db=null,sample=null,rows=[],view="today",editing=null,loaded=false,sq="",weekSit="";
+try{weekSit=localStorage.getItem("eigo.week")||""}catch(e){}
+const norm=s=>String(s??"").toLowerCase().replace(/’/g,"'");
+const due=r=>!!(r.review&&r.review<=today()&&r.level!=="定着");
+const isWeek=r=>!!weekSit&&r.sit===weekSit&&r.level!=="定着";
+const inToday=r=>due(r)||(isWeek(r)&&r.revOn!==jstDay());
+const sitChip=r=>r.sit?(r.sit===weekSit?`<span class="chip wk">今週・${esc(r.sit)}</span>`:`<span class="chip sit">${esc(r.sit)}</span>`):"";
+const DAILY=10;
+let extra=0,todayIds=new Set();
+let hideEn=true,shown=new Set();
+try{hideEn=localStorage.getItem("eigo.hideEn")!=="0"}catch(e){}
+const quiz=()=>hideEn&&view==="today"&&!sq;
+function hideBar(){return `<div class="kbar"><span>${hideEn?"日本語を見て英語で言ってから「答えを見る」を押します":"英語も表示しています"}</span><button data-h="1" class="hbtn" aria-pressed="${hideEn}">英語を隠す：${hideEn?"オン":"オフ"}</button></div>`}
+function quizCard(r){
+  const sc=sitChip(r);
+  return `<article class="card" data-id="${esc(r.id)}">
+    <div class="fx-lab">英語で言うと？</div>
+    <div class="ja qja">${esc(r.ja||"（意味が未入力です）")}</div>
+    <div class="meta"><span class="chip lv-${esc(r.level)}">${esc(r.level)}</span>${impOf(r)===3?`<span class="chip imp">よく使う</span>`:""}${sc}</div>
+    <button data-a="show" class="reveal">答えを見る<small>言ってみてからタップ</small></button>
+  </article>`;
+}
+const impOf=r=>{const n=Number(r.imp);return n===1||n===2||n===3?n:2};
+const IMPL={3:"よく使う",2:"ときどき",1:"たまに"};
+const dayDiff=(a,b)=>Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/864e5)||0);
+const hsh=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return h};
+function todaySet(){
+  const t=today(),d=jstDay();
+  const done=rows.filter(r=>r.revOn===d).length;
+  const pool=rows.filter(r=>r.revOn!==d&&inToday(r)).map(r=>({r,s:(isWeek(r)?100:0)+impOf(r)*3+dayDiff(r.review,t)}))
+    .sort((a,b)=>b.s-a.s||(Number(a.r.used)||0)-(Number(b.r.used)||0)||hsh(a.r.id+d)-hsh(b.r.id+d));
+  const n=Math.max(0,DAILY+extra-done);
+  const list=pool.slice(0,n).map(x=>x.r);
+  return {list,rest:pool.length-list.length,done};
+}
+function hit(r,q,wide){
+  const f=[r.en,r.input,r.ja];
+  if(wide)f.push(r.yomi,r.kata,r.ex,r.exJa,r.note,r.sit||"",(r.scene||[]).join(" "));
+  const txt=norm(f.join("\n"));
+  if(/^[\x00-\x7f]+$/.test(q)){return new RegExp("(^|[^a-z0-9'])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(txt)}
+  return txt.includes(q);
+}
+const openK=new Set();
+
+const sitOpts=SITS.map(s=>`<option>${esc(s)}</option>`).join("");
+$("#qScene").innerHTML+=sitOpts;
+$("#fSit").innerHTML+=sitOpts;
+$("#wSit").innerHTML=`<option value="">決めない</option>`+sitOpts;
+$("#sitSel").innerHTML=`<option value="">（未設定）</option>`+sitOpts;
+$("#wSit").value=weekSit;
+if(weekSit)openK.add("sit:"+weekSit);
+
+function setMsg(t){$("#msg").textContent=t}
+
+function filtered(){
+  const k=$("#fKind").value,fs=$("#fSit").value,wide=$("#sWide").checked;
+  return rows.filter(r=>(!k||r.kind===k)&&(!fs||r.sit===fs)&&(!sq||hit(r,sq,wide)));
+}
+
+function card(r){
+  if(quiz()&&!shown.has(r.id))return quizCard(r);
+  const sc=sitChip(r);
+  return `<article class="card" data-id="${esc(r.id)}">
+    ${enHtml(r)}
+    ${r.yomi?`<div class="yomi">${yomiHtml(r.yomi)}</div>`:""}
+    <div class="ja">${esc(r.ja)}</div>
+    <div class="meta"><span class="chip lv-${esc(r.level)}">${esc(r.level)}</span><span class="chip">${esc(r.kind)}</span>${impOf(r)===3?`<span class="chip imp">よく使う</span>`:""}${sc}<span class="chip">${esc(r.count)}回</span>${sq&&todayIds.has(r.id)?`<span class="chip due">今日の復習</span>`:""}${Number(r.used)>0?`<span class="chip used">使った ${esc(r.used)}回</span>`:""}</div>
+    ${r.kata?`<div class="kata">${esc(r.kata)}</div>`:""}
+    ${r.ex?`<div class="ex"><span lang="en">${esc(r.ex)}</span>${r.exJa?`<br><i>${esc(r.exJa)}</i>`:""}</div>`:""}
+    ${r.note?`<div class="note">${esc(r.note)}</div>`:""}
+    <div class="dates">復習日 ${esc(r.review||"–")}　最後に聞いた日 ${esc(r.last||"–")}${r.usedOn?"　最後に使った日 "+esc(r.usedOn):""}${r.source?"　出典 "+esc(r.source):""}</div>
+    <div class="acts">
+      ${r.usedOn===jstDay()?`<button data-a="used" class="used" disabled>今日使った ✓</button>`:`<button data-a="used" class="used">今日使った</button>`}
+      ${(view==="today"||sq)&&inToday(r)?`<button data-a="rev" class="rev">復習した</button>`:""}
+      ${quiz()?`<button data-a="hide">もう一度隠す</button>`:""}
+      <button data-a="edit">編集</button>
+      <button data-a="del" class="del">削除</button>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const t=today();
+  $("#sAll").textContent=rows.length;
+  const ts=todaySet();todayIds=new Set(ts.list.map(r=>r.id));
+  $("#sToday").textContent=ts.list.length;
+  $("#sDone").textContent=rows.filter(r=>r.level==="定着").length;
+  if(!loaded){return}
+  let list=filtered(),html="";
+  if(sq){
+    const rank=r=>{const e=norm(r.en),j=norm(r.ja);return (e===sq||j===sq)?0:(e.startsWith(sq)||j.startsWith(sq))?1:hit({en:r.en,ja:r.ja},sq,false)?2:3};
+    list.sort((a,b)=>rank(a)-rank(b)||(b.created||"").localeCompare(a.created||""));
+    html=`<div class="kbar"><span>「${esc(sq)}」の検索結果 ${list.length}件（全タブから）</span><button data-s="clear">検索をやめる</button></div>`+(list.length?list.map(card).join(""):`<div class="empty">当てはまるものがありません${$("#sWide").checked?"":"。「例文・備考も探す」をオンにすると広く探せます"}</div>`);
+  }else if(view==="today"){
+    const keep=new Set(list.map(r=>r.id));
+    list=ts.list.filter(r=>keep.has(r.id));
+    const more=ts.rest?`<button data-more="5">あと5件出す</button>`:"";
+    html=(list.length?hideBar():"")+list.map(card).join("");
+    if(list.length){
+      html+=`<div class="tnote"><span>${ts.done?`今日の残り ${ts.list.length}件（済み ${ts.done}件）`:`今日の分 ${ts.list.length}件`}。${ts.rest?`ほかの ${ts.rest}件は明日以降に少しずつ出します`:""}</span>${more}</div>`;
+    }else if(ts.done){
+      html=`<div class="empty">今日の復習は終わりました（${ts.done}件）${ts.rest?`。ほかの ${ts.rest}件は明日以降に出します`:""}</div>`+(more?`<div class="tnote">${more}</div>`:"");
+    }else{
+      const next=rows.filter(r=>r.review>t&&r.level!=="定着").map(r=>r.review).sort()[0];
+      html=`<div class="empty">今日の復習はありません${next?`。次は ${esc(next)} です`:""}</div>`;
+    }
+  }else if(view==="sit"){
+    const g={};list.forEach(r=>{(g[r.sit||"（場面なし）"]??=[]).push(r)});
+    const ks=[...SITS,"（場面なし）"].filter(s=>g[s]).sort((a,b)=>(b===weekSit)-(a===weekSit));
+    html=ks.length?`<div class="kbar"><span>${ks.length}つの場面${weekSit?`。今週は「${esc(weekSit)}」`:""}</span><button data-k="open">すべて開く</button><button data-k="close">すべて閉じる</button></div>`+ks.map(s=>{
+      const rs=g[s].sort((a,b)=>impOf(b)-impOf(a)||(b.created||"").localeCompare(a.created||""));
+      const key="sit:"+s,now=s===weekSit;
+      const chips=rs.slice(0,4).map(r=>`<span lang="en">${esc(r.en)}</span>`).join("")+(rs.length>4?`<span class="more">ほか${rs.length-4}件</span>`:"");
+      return `<details class="kgrp${now?" now":""}" data-k="${esc(key)}"${openK.has(key)?" open":""}><summary><span class="kname">${esc(s)}${now?`<span class="know">今週</span>`:""}</span><span class="kcount num">${rs.length}</span><span class="kprev">${chips}</span></summary><div class="kbody">${rs.map(card).join("")}</div></details>`;
+    }).join(""):"";
+  }else if(view==="freq"){
+    list.sort((a,b)=>(Number(b.used)||0)-(Number(a.used)||0)||(b.usedOn||"").localeCompare(a.usedOn||"")||b.count-a.count||(b.last||"").localeCompare(a.last||""));
+    html=list.map(card).join("");
+  }else if(view==="kata"){
+    const g={};list.forEach(r=>{(g[r.kata||"（型なし）"]??=[]).push(r)});
+    const ks=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b));
+    html=ks.length?`<div class="kbar"><span>${ks.length}つの型</span><button data-k="open">すべて開く</button><button data-k="close">すべて閉じる</button></div>`+ks.map(k=>{
+      const rs=g[k].sort((a,b)=>b.count-a.count||(b.created||"").localeCompare(a.created||""));
+      const chips=rs.slice(0,4).map(r=>`<span lang="en">${esc(r.en)}</span>`).join("")+(rs.length>4?`<span class="more">ほか${rs.length-4}件</span>`:"");
+      return `<details class="kgrp" data-k="${esc(k)}"${openK.has(k)?" open":""}><summary><span class="kname">${esc(k)}</span><span class="kcount num">${rs.length}</span><span class="kprev">${chips}</span></summary><div class="kbody">${rs.map(card).join("")}</div></details>`;
+    }).join(""):"";
+  }else{
+    list.sort((a,b)=>(b.created||"").localeCompare(a.created||""));
+    html=list.map(card).join("");
+  }
+  $("#list").innerHTML=html||`<div class="empty">当てはまるものがありません</div>`;
+}
+
+async function save(r,content){
+  if(!db){setMsg("この表示では保存できません。claude.aiにサインインした状態で開いてください");return false}
+  try{const {id,...data}=content?{...r,upd:new Date().toISOString()}:r;await db.doc("words/"+id).set(data);if(content)ghSoon();else ghDirty();return true}
+  catch(e){setMsg("保存できませんでした："+(e&&e.message||e));return false}
+}
+
+function bump(r){
+  const c=(Number(r.count)||1)+1;
+  return {...r,count:c,last:today(),review:addDays(gap(Number(r.used)||0))};
+}
+
+$("#list").addEventListener("toggle",e=>{
+  const d=e.target;if(!d.classList||!d.classList.contains("kgrp"))return;
+  if(d.open)openK.add(d.dataset.k);else openK.delete(d.dataset.k);
+},true);
+$("#list").addEventListener("click",async e=>{
+  if(e.target.closest("button[data-s]")){clearSearch();return}
+  const mb=e.target.closest("button[data-more]");
+  if(mb){extra+=Number(mb.dataset.more)||5;render();return}
+  const kb=e.target.closest("button[data-k]");
+  if(kb){const all=$("#list").querySelectorAll(".kgrp");all.forEach(d=>{d.open=kb.dataset.k==="open";if(d.open)openK.add(d.dataset.k);else openK.delete(d.dataset.k)});return}
+  if(e.target.closest("button[data-h]")){hideEn=!hideEn;try{localStorage.setItem("eigo.hideEn",hideEn?"1":"0")}catch(err){}shown.clear();render();return}
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const id=b.closest(".card").dataset.id,r=rows.find(x=>x.id===id);if(!r)return;
+  const a=b.dataset.a;
+  if(a==="show"){shown.add(id);render();return}
+  if(a==="hide"){shown.delete(id);render();return}
+  if(a==="used"){
+    const d=jstDay();
+    if(r.usedOn===d){setMsg(`「${r.en}」は今日もう数えています（1日1回まで）`);render();return}
+    b.disabled=true;
+    const u=(Number(r.used)||0)+1;
+    if(await save({...r,used:u,usedOn:d,level:maxLv(r.level,lvFromCount(u))},false))setMsg(`「${r.en}」の使った回数を ${(Number(r.used)||0)+1} 回にしました`);else b.disabled=false;
+    return;
+  }
+  if(a==="rev"){
+    const n=gap(Number(r.used)||0);b.disabled=true;
+    if(await save({...r,review:addDays(n),revOn:jstDay()},false))setMsg(`「${r.en}」の復習日を ${addDays(n)}（${n}日後）にしました`);else b.disabled=false;
+    return;
+  }
+  if(a==="edit"){openEdit(r,"編集");}
+  else if(a==="del"){
+    $("#cB").textContent=`「${r.en}」を削除します。元に戻せません。`;
+    $("#cdlg").returnValue="";$("#cdlg").showModal();
+    $("#cdlg").onclose=async()=>{if($("#cdlg").returnValue==="yes"){try{await db.doc("words/"+id).delete();setMsg(`「${r.en}」を削除しました`);try{await db.doc("settings/gh").set({deleted:[...ghTomb.filter(x=>x.id!==id),{id,en:r.en||"",upd:new Date().toISOString()}]})}catch(err){}ghSoon()}catch(err){setMsg("削除できませんでした")}}};
+  }
+});
+
+function openEdit(r,title){
+  editing=r;$("#dlgT").textContent=title;
+  const f=$("#frm");
+  for(const k of ["en","input","ja","yomi","kind","kata","ex","exJa","note","source","count","level","review","last"]) f.elements[k].value=r[k]??"";
+  f.elements.imp.value=String(impOf(r));
+  f.elements.sit.value=SITS.includes(r.sit)?r.sit:"";
+  $("#dlg").showModal();
+}
+$("#dlgX").addEventListener("click",()=>{editing=null;$("#dlg").close()});
+$("#frm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!editing)return;
+  const f=$("#frm"),o={...editing};
+  for(const k of ["en","input","ja","yomi","kind","kata","ex","exJa","note","source","level","review","last"]) o[k]=f.elements[k].value.trim();
+  o.count=Math.max(1,parseInt(f.elements.count.value,10)||1);
+  o.imp=impOf({imp:f.elements.imp.value});
+  o.sit=f.elements.sit.value;
+  if(!o.en){return}
+  $("#dlgOk").disabled=true;
+  const ok=await save(o,true);
+  $("#dlgOk").disabled=false;
+  if(ok){setMsg(`「${o.en}」を保存しました`);const added=$("#dlgT").textContent==="手で追加する";editing=null;$("#dlg").close();if(added)clearSearch()}
+});
+
+function clearSearch(){$("#search").value="";sq="";$(".tabs").classList.remove("off");render()}
+function doSearch(){sq=norm($("#search").value.trim());$(".tabs").classList.toggle("off",!!sq);$("#search").blur();render()}
+async function addWord(){
+  const q=$("#q").value.trim();if(!q)return;
+  if(!db){setMsg("この表示では保存できません");return}
+  if(!sample){openEdit(blank(/[a-z]/i.test(q)?{en:q}:{en:"",ja:q}),"手で追加する");setMsg("自動入力が使えないので、手で入力してください");return}
+  $("#qGo").disabled=true;setMsg("自動で埋めています…");
+  const sc=$("#qScene").value;
+  const existing=rows.map(r=>({id:r.id,en:r.en,ja:r.ja,kata:r.kata}));
+  const prompt=`あなたは日本語話者の英語学習ノートを作る手伝いです。次の「入力」を一件の項目にしてください。入力は英語でも日本語でもかまいません。日本語なら、家庭や日常で自然に使う短い英語にしてください。
+このノートは家族（特に小さい子ども）との会話や日常で使う言葉のためのものです。英語の入力でも、文法の誤りに加えて、家で子どもや家族に言うには硬い・堅苦しい言い方（例：Eat properly.）なら、家で実際に使うやわらかく自然な言い方（例：Eat your food, please.）を en にしてください。その場合 note に、元の言い方が硬い理由と、場面ごとの別の言い方を短く添えてください。
+
+ルール:
+- en: 英語（文なら最初を大文字、文末の記号も付ける）
+- ja: 自然な日本語の意味（短く）
+- yomi: アメリカ人が普段の会話で実際に言う音（アメリカ英語）をカタカナで、空白なしで書く。書き言葉どおりや、日本でなじみのカタカナ英語（レッツゲットアップアーリー、コーヒー、トゥモロー など）にはしない。文の頭の呼びかけ（Iyori, など）も読みに入れる。
+  - アメリカ英語の母音：coffee → カーフィ、Mom → マーム、job → ジャーブ、on → アーン、tomorrow → タマーロウ、water → ワーラー、walk → ワーク、psychology → サイカーラジ
+  - tr は「チュ」、dr は「ジュ」に近い：try → チュライ、trouble → チュラボゥ、drink → ジュリンク、dry → ジュライ
+  - 語末や子音の前の l は「ゥ」に近い：I'll → アイゥ、You'll → ヨーゥ、feels → フィーゥズ、careful → ケアフォー、myself → マイセゥフ
+  - 縮まる形は縮めた音で書く：want to → ワナ、going to（〜するつもり）→ ガナ、got to → ガラ、let me → レミ、Do you → ドゥユ、Did you → ディジュ、What do you → ワダヤ
+  - 弱い to は「タ」：go to bed → ゴウタベッ、today → タデイ
+  - 音をつなげる：Pick it up → ピッキラップ、What are you → ワラユ、Wash your → ワッシュア、kids are → キッザ、get up early → ゲラッパーリ、put on your → プラーニュア
+  - 母音にはさまれた t は「ラ」行に近く、語末の t・d・k はほぼ消える（ッ）：Don't → ドン、Good night → グンナイッ
+  - -ing は「イン」：sleeping → スリーピン
+  - いちばん強く言う部分（強勢のある音節）を **…** で囲む。長い文や2つに分かれる文は2か所まで
+  - 文の終わりに、上がり調子なら ↗、下がり調子なら ↘ を付ける。Yes/Noで答える疑問文・「〜だよね？」の付け足し（right? など）・言いかけで続く形は ↗、平叙文・命令文・What などの疑問詞で始まる疑問文・単語だけのときは ↘
+  - 一般的な言い方を基準にする
+  - 例：Do you want to watch YouTube? → ドゥユワナ**ワッチ**ユーチューブ↗、I'm going to work in the study. → アイムガナワーキンザ**スタ**ディ↘、What are you doing? → ワラユー**ドゥー**イン↘、Pick it up. → ピッキ**ラップ**↘
+  - 例：Iyori, let's get up early tomorrow morning. → イヨリ、レッツゲラッ**パー**リタマーロウ**モー**ニン↘
+  - 単語ごとの日本語的なカタカナ読みにしない
+- kind: "単語" "ブロック" "文法" のどれか。一語なら単語、言い回しや文はブロック、文法事項は文法
+- kata: 使い方・型。既存の型と同じ型なら、既存と同じ書き方にそろえる（例：Don't + 動詞の原形、Let's + 動詞の原形、Be + 形容詞、動詞 + properly、定型フレーズ）
+- ex: 型を別の単語で使う例文を1つだけ。exJa: その意味
+- note: 間違えやすい点や使う場面の注意を短く。きつく聞こえる文は「強め。柔らかく言うなら 〜（訳）」と添える
+- sit: ${JSON.stringify(SITS)} から、家族の生活でこの言葉をいちばん使う場面を1つだけ${sc?`。必ず「${sc}」にする`:""}。子どもへの声かけは朝の支度〜ケガ・体調のどれか、大人への話は「奥さん・家族と」か「自分の話・仕事」、アニメのせりふは「Peppa Pig」、どれにも合わない単語や文法は「そのほか」
+- imp: 家族（特に小さい子ども）との毎日の会話でどれだけ使うか。3＝毎日のように使う声かけ・定番のひと言、2＝ときどき使う、1＝めったに使わない（専門的な単語、アニメなどのせりふをそのまま覚える用、限られた場面だけの言い方）
+- dup: 既存の項目に同じ意味・ほぼ同じ英語があれば、その id。型が同じでも中身が違えば null。なければ null
+
+既存の項目:
+${JSON.stringify(existing)}
+
+入力: ${JSON.stringify(q)}
+
+JSONだけで答えてください: {"dup":null,"en":"","ja":"","yomi":"","kind":"","kata":"","ex":"","exJa":"","note":"","sit":"","imp":2}`;
+  try{
+    const v=await sample.json(prompt,{modelTier:"default"});
+    if(v&&v.dup&&rows.find(r=>r.id===v.dup)){
+      const r=rows.find(x=>x.id===v.dup);
+      await save(bump(r),true);
+      setMsg(`「${r.en}」がすでにあったので、出てきた回数を ${(Number(r.count)||1)+1} 回にしました`);
+      $("#q").value="";clearSearch();
+    }else if(v&&v.en){
+      const r=blank({input:q,en:v.en,ja:v.ja,yomi:v.yomi,kind:["単語","ブロック","文法"].includes(v.kind)?v.kind:"ブロック",kata:v.kata,ex:v.ex,exJa:v.exJa,note:v.note,imp:impOf({imp:v.imp}),sit:sc||(SITS.includes(v.sit)?v.sit:"そのほか")});
+      if(await save(r,true)){setMsg(`「${r.en}」を追加しました。直したいときは「編集」から`);$("#q").value="";clearSearch()}
+    }else{setMsg("うまく埋められませんでした。言い方を変えてもう一度どうぞ")}
+  }catch(e){
+    if(e&&e.code==="not_granted"){sample=null;setMsg("自動入力が許可されていません。手で入力できます")}
+    else if(e&&e.code==="rate_limited"){setMsg("少し時間をおいてからもう一度どうぞ")}
+    else setMsg("自動入力に失敗しました："+(e&&e.message||e));
+  }finally{$("#qGo").disabled=false}
+}
+function fixDiff(a,b){
+  const ta=a.trim().split(/\s+/),tb=b.trim().split(/\s+/);
+  const n=s=>s.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9']/g,"");
+  const A=ta.map(n),B=tb.map(n),L=Array.from({length:A.length+1},()=>new Array(B.length+1).fill(0));
+  for(let i=A.length-1;i>=0;i--)for(let j=B.length-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ka=new Set(),kb=new Set();let i=0,j=0;
+  while(i<A.length&&j<B.length){if(A[i]===B[j]){ka.add(i);kb.add(j);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return {a:ta.map((t,k)=>ka.has(k)?esc(t):`<del class="fx-del">${esc(t)}</del>`).join(" "),b:tb.map((t,k)=>kb.has(k)?esc(t):`<mark class="fx-add">${esc(t)}</mark>`).join(" "),changed:ka.size<ta.length||kb.size<tb.length};
+}
+function enHtml(r){
+  const inp=String(r.input||"").trim();
+  if(inp&&/[a-z]/i.test(inp)){const d=fixDiff(inp,r.en||"");if(d.changed)return `<div class="fix"><span class="fx-lab">入力した文（赤い取り消し線が直したところ）</span><div class="fx-orig" lang="en">${d.a}</div></div><div class="en" lang="en">${d.b}</div>`}
+  return `<div class="en" lang="en">${esc(r.en)}</div>`;
+}
+function yomiHtml(y){return esc(y).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function blank(o){return {id:newId(),en:"",ja:"",yomi:"",kind:"ブロック",kata:"",ex:"",exJa:"",note:"",scene:[],sit:"",source:"英語ページ",count:1,imp:2,level:"未定着",review:addDays(1),last:today(),created:new Date().toISOString(),...o}}
+$("#qGo").addEventListener("click",addWord);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)addWord()});
+
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.v;if(sq){$("#search").value="";sq="";$(".tabs").classList.remove("off")}document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+$("#sGo").addEventListener("click",doSearch);
+$("#search").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();doSearch()}});
+$("#search").addEventListener("input",()=>{if(!$("#search").value.trim()&&sq)clearSearch()});
+$("#sWide").addEventListener("change",()=>{if(sq)render()});
+$("#fKind").addEventListener("change",render);
+$("#fSit").addEventListener("change",render);
+$("#wSit").addEventListener("change",async()=>{
+  weekSit=$("#wSit").value;try{localStorage.setItem("eigo.week",weekSit)}catch(e){}
+  if(weekSit)openK.add("sit:"+weekSit);render();
+  if(db){try{weekUpd=new Date().toISOString();await db.doc("settings/main").set({week:weekSit,upd:weekUpd});ghSoon();setMsg(weekSit?`今週の場面を「${weekSit}」にしました。今日の復習の先頭に出します`:"今週の場面をなしにしました")}catch(e){setMsg("今週の場面を保存できませんでした")}}
+});
+
+
+let mcpP=null,ghTools=null,ghBusy=false,ghAgain=false,ghTimer=0,ghTomb=[],weekUpd="",ghFirst=true;
+const ghSay=t=>{$("#ghMsg").textContent=t};
+const hm=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
+function ghErr(e){
+  const c=e&&e.code;
+  if(c==="server_not_connected")return "GitHubコネクタがつながっていません。claude.aiの設定のコネクタで「github」を確かめてください（ページの中には保存済みです）";
+  if(c==="needs_reauth")return "GitHubの接続が切れています。claude.aiの設定のコネクタで「github」をつなぎ直してください（ページの中には保存済みです）";
+  if(c==="selection_required")return "「github」という名前のコネクタが複数あります。claude.aiの画面でどれを使うか選んでください";
+  if(c==="not_in_manifest"||c==="approval_required"||c==="consent_required")return "このページがGitHubを使う許可がまだありません。「GitHubから読み込む」を押すと許可を聞きます";
+  if(c==="blocked_by_policy")return "このページからはGitHubの機能が使えません";
+  if(c==="server_unavailable"||c==="upstream_error"||c==="rate_limited")return "GitHubに今つながりません。少し後でもう一度どうぞ（ページの中には保存済みです）";
+  if(c==="response_too_large")return "GitHubのファイルが大きすぎて読めませんでした";
+  if(c==="held_export"&&e.message)return String(e.message);
+  if(c==="not_granted"||c==="capability_disabled"||c==="capability_removed"||c==="held_export")return "この表示ではGitHubにつなげません。claude.aiの中で開いてください";
+  if(c==="tool_error")return "GitHubがエラーを返しました："+String(e.message||"").slice(0,200);
+  if(c==="gh_tool_missing"||c==="gh_bad_json")return e.message;
+  return "GitHubと同期できませんでした："+String(e&&e.message||e).slice(0,200);
+}
+function ghMcp(){if(!mcpP)mcpP=claude.use("mcp").catch(()=>null);return mcpP}
+async function ghLoadTools(m){
+  if(ghTools)return ghTools;
+  let s=null;
+  try{const r=await m.listTools(GH);s=((r&&r.servers)||[]).find(x=>x.server===GH)||null}catch(e){if(e&&(e.code==="server_not_connected"||e.code==="needs_reauth"||e.code==="held_export"||e.code==="selection_required"))throw e}
+  const names=new Set(((s&&s.tools)||[]).map(t=>t.name));
+  if(s&&s.authStatus==="connected"&&names.size&&(!names.has("get_file_contents")||(!names.has("push_files")&&!names.has("create_or_update_file")))){
+    const e=new Error("GitHubコネクタに、このページが使う機能（get_file_contents と push_files）が見つかりません。見つかったもの："+[...names].join("、"));e.code="gh_tool_missing";throw e;
+  }
+  ghTools=names.size?names:new Set(["get_file_contents","push_files","create_or_update_file"]);
+  return ghTools;
+}
+function b64utf8(s){const bin=atob(String(s).replace(/\s/g,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function ghParse(res){
+  let text=null,sha="";const plain=[];
+  for(const b of (res&&res.content)||[]){
+    if(b&&b.type==="resource"&&b.resource){if(typeof b.resource.text==="string")text=b.resource.text;else if(typeof b.resource.blob==="string")text=b64utf8(b.resource.blob)}
+    else if(b&&b.type==="text"&&typeof b.text==="string"){
+      const m=b.text.match(/SHA:\s*([0-9a-f]{7,40})/i);if(m){sha=m[1];continue}
+      let j=null;try{j=JSON.parse(b.text)}catch(e){}
+      if(j&&typeof j==="object"&&!Array.isArray(j)&&typeof j.content==="string"&&j.encoding==="base64"){text=b64utf8(j.content);sha=j.sha||sha}
+      else plain.push(b.text);
+    }
+  }
+  if(text===null&&plain.length===1)text=plain[0];
+  return {text,sha};
+}
+async function ghRead(m,p){
+  let res;
+  try{res=await m.callTool(GH,"get_file_contents",{owner:GH_OWNER,repo:GH_REPO,path:p},{cache:false})}
+  catch(e){if(e&&e.code==="tool_error"&&/not found|404/i.test(String(e.message||"")))return {text:null,sha:""};throw e}
+  const f=ghParse(res);
+  if(f.text===null){const e=new Error(`GitHubの ${p} の中身を読み取れなかったので、同期を止めました`);e.code="gh_bad_json";throw e}
+  return f;
+}
+async function ghWrite(m,files,msg,shas){
+  if(ghTools.has("push_files")){await m.callTool(GH,"push_files",{owner:GH_OWNER,repo:GH_REPO,branch:GH_BRANCH,files,message:msg},{cache:false});return}
+  for(const f of files)await m.callTool(GH,"create_or_update_file",{owner:GH_OWNER,repo:GH_REPO,branch:GH_BRANCH,path:f.path,content:f.content,message:msg,...(shas[f.path]?{sha:shas[f.path]}:{})},{cache:false});
+}
+function ghSoon(ms){clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghSync(false),ms||1500)}
+function ghDirty(){try{localStorage.setItem("eigo.ghDirty","1")}catch(e){}}
+async function ghSync(manual){
+  if(!db||!loaded)return;
+  if(ghBusy){ghAgain=true;return}
+  ghBusy=true;clearTimeout(ghTimer);$("#ghGo").disabled=true;ghSay("GitHubと同期しています…");
+  try{
+    const m=await ghMcp();
+    if(!m){ghSay("この表示ではGitHubにつなげません。claude.aiの中で開いてください");return}
+    await ghLoadTools(m);
+    const fc=await ghRead(m,GH_FILES.cards);
+    const [fr,fd,fs]=await Promise.all([GH_FILES.review,GH_FILES.deleted,GH_FILES.settings].map(p=>ghRead(m,p)));
+    const pj=(f,d,p,ok)=>{if(f.text===null)return d;let v;try{v=JSON.parse(f.text)}catch(e){v=undefined}if(!ok(v)){const x=new Error(`GitHubの ${p} がJSONとして読めないので、同期を止めました。GitHubで直してから「GitHubから読み込む」を押してください`);x.code="gh_bad_json";throw x}return v};
+    const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+    const gC=pj(fc,[],GH_FILES.cards,Array.isArray),gR=pj(fr,{},GH_FILES.review,isObj),gD=pj(fd,[],GH_FILES.deleted,Array.isArray),gS=pj(fs,{},GH_FILES.settings,isObj);
+    const tombUsed=ghTomb.map(d=>d.id);
+    const local=new Map(rows.map(r=>[r.id,{...r}])),out=new Map(local);
+    const dels=new Map();
+    for(const d of [...gD,...ghTomb]){if(d&&d.id){const id=String(d.id),u=String(d.upd||""),p=dels.get(id);if(!p||u>p.upd)dels.set(id,{id,en:String(d.en||""),upd:u})}}
+    const writes=[],removes=[];
+    for(const g0 of gC){
+      if(!isObj(g0)||!g0.id)continue;
+      const g={...ghSplit(g0).c,id:String(g0.id)},gu=String(g.upd||"");
+      const d=dels.get(g.id);if(d&&d.upd>=gu)continue;
+      const l=local.get(g.id);
+      if(!l){const n={...blank({}),...g,...ghSplit(isObj(gR[g.id])?gR[g.id]:{}).v};out.set(g.id,n);writes.push(n);continue}
+      if(ghKey(l)===ghKey(g)){if(!l.upd&&gu)out.set(g.id,{...l,upd:gu});continue}
+      if(gu>=String(l.upd||"")){const n={...ghSplit(l).v,...g};out.set(g.id,n);writes.push(n)}
+    }
+    for(const [id,d] of dels){const l=out.get(id);if(l&&String(l.upd||"")<=d.upd){out.delete(id);if(local.has(id))removes.push(id)}}
+    let week=weekSit,wUpd=weekUpd;
+    if(typeof gS.week==="string"&&String(gS.upd||"")>String(weekUpd||"")){week=gS.week;wUpd=String(gS.upd||"")}
+    for(const n of writes){const {id,...data}=n;await db.doc("words/"+id).set(data)}
+    for(const id of removes)await db.doc("words/"+id).delete();
+    if(week!==weekSit||wUpd!==weekUpd){weekUpd=wUpd;await db.doc("settings/main").set({week,upd:wUpd})}
+    const all=[...out.values()];
+    const nf={[GH_FILES.cards]:serCards(all),[GH_FILES.review]:serReview(all),[GH_FILES.deleted]:serDeleted([...dels.values()]),[GH_FILES.settings]:serSettings({week,upd:wUpd})};
+    const old={[GH_FILES.cards]:fc,[GH_FILES.review]:fr,[GH_FILES.deleted]:fd,[GH_FILES.settings]:fs};
+    const files=Object.keys(nf).filter(p=>old[p].text!==nf[p]).map(p=>({path:p,content:nf[p]}));
+    if(files.length){
+      const shas={};for(const p in old)shas[p]=old[p].sha;
+      ghSay("GitHubに保存しています…");
+      await ghWrite(m,files,`英語ページから保存（${all.length}件）`,shas);
+    }
+    if(tombUsed.length){const rest=ghTomb.filter(d=>!tombUsed.includes(d.id));await db.doc("settings/gh").set({deleted:rest})}
+    try{localStorage.removeItem("eigo.ghDirty");localStorage.setItem("eigo.ghLast",new Date().toISOString())}catch(e){}
+    const got=writes.length+removes.length;
+    if(got)setMsg(`GitHubから ${writes.length?writes.length+"件の追加・変更":""}${writes.length&&removes.length?"と":""}${removes.length?removes.length+"件の削除":""}を取り込みました`);
+    ghSay(`GitHubと同期しました（${hm()}）${files.length?"。保存あり":"。変更なし"}`);
+  }catch(e){
+    ghSay(ghErr(e));
+  }finally{
+    ghBusy=false;$("#ghGo").disabled=false;
+    if(ghAgain){ghAgain=false;ghSoon(800)}
+  }
+}
+$("#ghGo").addEventListener("click",()=>ghSync(true));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){let d=null;try{d=localStorage.getItem("eigo.ghDirty")}catch(e){}if(d)ghSync(false)}});
+
+function toMd(){
+  const c=s=>String(s??"").replace(/\|/g,"\\|").replace(/\n/g," ");
+  const h=["英語","意味","読み方","種類","使い方・型","例文","例文の意味","備考・注意事項","場面","出典","出てきた回数","使った回数","最後に使った日","習熟度","復習日","最後に聞いた日","登録日","大事さ"];
+  const rs=[...rows].sort((a,b)=>(b.created||"").localeCompare(a.created||""));
+  return `# 英語\n\n書き出し日: ${today()}（${rows.length}件）\n\n| ${h.join(" | ")} |\n|${h.map(()=>"---").join("|")}|\n`+rs.map(r=>"| "+[r.en,r.ja,r.yomi,r.kind,r.kata,r.ex,r.exJa,r.note,r.sit||(r.scene||[]).join("、"),r.source,r.count,r.used||0,r.usedOn||"",r.level,r.review,r.last,(r.created||"").slice(0,10),IMPL[impOf(r)]].map(c).join(" | ")+" |").join("\n")+"\n";
+}
+$("#mdCopy").addEventListener("click",async()=>{
+  const md=toMd();
+  try{await navigator.clipboard.writeText(md);$("#mdMsg").textContent="コピーしました。Vaultの life/英語/英語.md に貼り付けられます"}
+  catch(e){const t=$("#mdbox");t.value=md;t.style.display="block";t.select();$("#mdMsg").textContent="下の枠から全部コピーしてください"}
+});
+
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded){$("#list").innerHTML=`<div class="empty">読み込みに時間がかかっています。少し待つか、ページを開き直してください</div>`}},10000);
+  try{db=await claude.use("db")}catch(e){db=null}
+  if(!db){clearTimeout(timer);$("#list").innerHTML=`<div class="empty">データを読めません。claude.aiにサインインした状態で開いてください</div>`;return}
+  db.collection("words").onSnapshot(snap=>{
+    clearTimeout(timer);loaded=true;
+    rows=snap.docs.map(d=>({id:d.id,...d.data(),scene:[...(d.data().scene||[])]}));
+    render();
+    if(ghFirst){ghFirst=false;ghSoon(1200)}
+  },err=>{clearTimeout(timer);$("#list").innerHTML=`<div class="empty">読み込めませんでした</div>`});
+  db.collection("settings").onSnapshot(snap=>{
+    const m=snap.docs.find(x=>x.id==="main"),w=m&&m.data().week;
+    if(m&&typeof m.data().upd==="string")weekUpd=m.data().upd;
+    const gd=snap.docs.find(x=>x.id==="gh");ghTomb=gd&&Array.isArray(gd.data().deleted)?gd.data().deleted.filter(x=>x&&x.id).map(x=>({id:String(x.id),en:String(x.en||""),upd:String(x.upd||"")})):[];
+    if(typeof w==="string"&&w!==weekSit){weekSit=w;try{localStorage.setItem("eigo.week",w)}catch(e){}$("#wSit").value=w;if(w)openK.add("sit:"+w);render()}
+  },()=>{});
+  try{sample=await claude.use("sample")}catch(e){sample=null}
+})();
+}
+</script>
+<script>
+{
+const GRAM=[
+{g:"まず覚える4つ（文の部品）",items:[
+{n:"名詞",r:"めいし",s:"ものや人の名前",d:"「〜が」「〜を」にあたる言葉です。目に見えないもの（time や fun）も名詞です。",ex:[["Where's your **cup**?","コップどこ？"],["**Daddy** is cooking.","パパがごはん作ってるよ"]],p:"文の頭（〜が）か、動詞のうしろ（〜を）。前に a・the・my などが付くことが多いです。",k:"前に a や my を付けて言えれば名詞です。",v:6},
+{n:"動詞",r:"どうし",s:"動きや状態を表す言葉（〜する、〜だ）",d:"英語の文には動詞が必ず1つ入ります。be動詞（am・is・are）と、それ以外の一般動詞（eat、play、wash など）の2種類です。",ex:[["Let's **wash** your hands.","手を洗おう"],["I **love** you.","大好きだよ"]],p:"「だれが」（主語）のすぐうしろ。「〜して」と頼むとき（命令文）は文の頭に来ます。",k:"「〜する」「〜した」と訳せたら動詞です。",v:2},
+{n:"形容詞",r:"けいようし",s:"名詞のようすを言う言葉（大きい、眠い、熱い）",d:"日本語だと「〜い」「〜な」で終わることが多い言葉です。名詞にだけくっつきます。",ex:[["Look at the **big** dog.","大きい犬見て"],["Careful, it's **hot**.","気をつけて、熱いよ"]],p:"名詞のすぐ前（a big dog）か、be動詞のうしろ（It's hot.）。",k:"名詞の前に置いて「どんな〇〇？」に答えられたら形容詞です。",v:14},
+{n:"副詞",r:"ふくし",s:"名詞以外に「どんなふうに・どのくらい・いつ・どこで」を足す言葉",d:"形容詞が名詞だけを説明するのに対して、副詞は動詞・形容詞・文全体を説明します。日本語だと「ゆっくり」「とても」「いつも」「ここに」。-ly で終わるものが多いです。",ex:[["Eat **slowly**.","ゆっくり食べてね"],["I'm **very** tired.","パパ、とても疲れた"],["Come **here**.","こっちおいで"]],p:"動詞を説明するときは文の終わり（Eat slowly.）。very は形容詞の前（very tired）。always や often は動詞の前（I always read to you.）。",k:"消しても文が成り立つのが副詞です。slow（形容詞：a slow train）と slowly（副詞：Eat slowly.）のように、-ly が付くと副詞になる言葉が多いです。",v:13}
+]},
+{g:"名詞のまわり",items:[
+{n:"冠詞",r:"かんし",s:"名詞の前に付く a・an・the",d:"a は「1つの、どれでもいい」。母音（ア・イ・ウ・エ・オの音）で始まる名詞の前は an。the は「おたがい、どれのことか分かるあれ」。",ex:[["Do you want **a** banana?","バナナ（1本）食べる？"],["Close **the** door, please.","（その）ドア閉めてね"]],p:"名詞のいちばん前。形容詞があればその前（a big dog）。",k:"数えられない名詞（water、milk）には a を付けません。",v:6},
+{n:"代名詞",r:"だいめいし",s:"名詞のかわりに使う言葉（I、you、it など）",d:"同じ名詞をくり返さないために使います。置く場所で形が変わります。",ex:[["Where's your hat? I found **it**!","帽子どこ？あ、見つけた！"],["Give **me** a hug.","ぎゅってして"]],p:"文の頭は I・he・she・we・they、動詞のうしろは me・him・her・us・them、名詞の前（〜の）は my・his・her・our・their。",k:"it は「その場のみんなが分かるもの」。天気・時間・曜日の It's 〜 にも使います。",v:7},
+{n:"前置詞",r:"ぜんちし",s:"名詞の前に置いて場所・時間・相手を表す言葉",d:"日本語の「〜に」「〜で」「〜と」は名詞のうしろに付きますが、英語は前に置きます。on・in・at・with・for・to などです。",ex:[["It's **in** the box.","箱の中にあるよ"],["Come **with** me.","いっしょに来て"]],p:"名詞（代名詞）のすぐ前（in the box、with me）。",k:"日本語訳で覚えず、イメージで覚えます（on＝くっついている、in＝囲まれている）。",v:4}
+]},
+{g:"動詞のまわり",items:[
+{n:"be動詞",r:"ビーどうし",s:"「〜だ」「〜にいる」でつなぐ動詞",d:"am・is・are（過去は was・were）。主語と、うしろの言葉をイコールでつなぎます。",ex:[["You **are** so kind.","やさしいね"],["**Are** you sleepy?","眠い？"]],p:"主語のすぐうしろ。質問するときは文の頭へ。",k:"I → am、you と2人以上 → are、それ以外の1人・1つ → is。",v:1},
+{n:"一般動詞",r:"いっぱんどうし",s:"be動詞以外の動詞（eat、play、wash など）",d:"動きや気持ちを表します。主語が he・she・it など1人・1つなら s が付きます（He likes）。",ex:[["Do you **want** a story?","お話、聞きたい？"],["Your brother **likes** trains.","お兄ちゃんは電車が好きだね"]],p:"主語のすぐうしろ。質問や「〜しない」は do・does・did を使います。",k:"質問や「〜しない」で do・does・did が出てきたら、動詞は原形に戻ります。",v:2},
+{n:"原形",r:"げんけい",s:"動詞のもとの形（s も ed も ing も付かない）",d:"辞書にのっている形です。",ex:[["Don't **run**.","走らないで"],["Can you **help** me?","手伝ってくれる？"]],p:"can などの助動詞・to・do / does / did・Don't のうしろ、それに「〜して」と頼む文の頭。",k:"plays → play、played → play のように飾りを外した形です。",v:2},
+{n:"助動詞",r:"じょどうし",s:"動詞の前に置いて、話す人の気持ちを足す言葉",d:"can（できる）・will（〜するよ）・must（〜しなきゃ）・should（〜したほうがいい）・may（〜かも）など。",ex:[["**Can** you help me?","手伝ってくれる？"],["You **should** go to bed.","もう寝たほうがいいよ"]],p:"動詞のすぐ前。うしろの動詞は原形（s を付けない）。質問するときは文の頭へ。",k:"助動詞は1つの文に1つだけです。",v:11},
+{n:"進行形",r:"しんこうけい",s:"「今〜しているところ」を表す形",d:"be動詞＋動詞の ing。ずっとではなく、一時的にしていることです。",ex:[["Shh, your brother **is sleeping**.","しーっ、お兄ちゃん寝てるよ"],["I'm **coming**!","今行くよ！"]],p:"主語のうしろに be動詞、そのうしろに 〜ing。",k:"know や like のように、すぐ始めたりやめたりできない意味の動詞は進行形にしません。",v:9},
+{n:"過去分詞",r:"かこぶんし",s:"動詞の3つ目の形",d:"eat – ate – eaten の eaten です。ほとんどの動詞は過去形と同じ ed の形（finished）。現在完了（have＋過去分詞）などで使います。",ex:[["I've **finished** my coffee.","コーヒー飲み終わったよ"]],p:"have / has のうしろ。",k:"形が変わる動詞は eat – ate – eaten のように3つセットで覚えます。",v:3},
+{n:"現在完了",r:"げんざいかんりょう",s:"have＋過去分詞。「〜して、今こうなっている」",d:"過去にしたことを、今も持っている言い方です。目線は「今」にあります。",ex:[["I've **lost** my key.","鍵なくしちゃった（今もない）"],["Have you **washed** your hands?","手、洗った？"]],p:"主語のうしろに have（he・she なら has）、そのうしろに過去分詞。",k:"yesterday など過去の時を表す言葉とは一緒に使いません。",v:10},
+{n:"不定詞",r:"ふていし",s:"to＋動詞の原形（〜すること、〜するために）",d:"「これから向かう」感じの形です。want to（〜したい）、time to（〜する時間）など、毎日よく使います。",ex:[["Do you want **to play** outside?","お外で遊びたい？"],["It's time **to go**.","行く時間だよ"]],p:"動詞のうしろ（want to play）や名詞のうしろ（time to go）。",k:"to のうしろは必ず原形です。",v:12},
+{n:"動名詞",r:"どうめいし",s:"動詞＋ing で「〜すること」",d:"動詞を名詞として使う形です。もうやっていること、やめることによく使います。",ex:[["Stop **jumping** on the bed.","ベッドで跳ねるのやめて"],["I like **reading** with you.","いっしょに読むの好きだよ"]],p:"stop・enjoy・like などの動詞のうしろや、文の頭。",k:"進行形と同じ ing の形です。be動詞のうしろなら進行形（is sleeping）、それ以外は動名詞と考えるとだいたい合います。",v:12}
+]},
+{g:"文をつくる",items:[
+{n:"主語",r:"しゅご",s:"文の「だれが・なにが」にあたる部分",d:"英語の文はふつう主語から始まります。「〜して」と頼む文では主語を言いません。",ex:[["**Daddy** is cooking.","パパがごはん作ってるよ"],["**It**'s raining.","雨が降ってるよ"]],p:"文の頭。",k:"日本語では主語を省くことが多いですが、英語ではほぼ必ず言います（天気の It も）。",v:1},
+{n:"命令文",r:"めいれいぶん",s:"「〜して」「〜しないで」と頼む文",d:"主語を言わずに、動詞の原形から始めます。please を付けるとやわらかくなります。",ex:[["**Sit** down, please.","座ってね"],["**Don't** touch it.","さわらないで"]],p:"動詞の原形が文の頭。「〜しないで」は Don't を頭に。",k:"Let's ＋原形 で「〜しよう」（Let's go.）。",v:0},
+{n:"疑問詞",r:"ぎもんし",s:"質問の頭に置く言葉（what、where など）",d:"what（なに）・where（どこ）・who（だれ）・when（いつ）・why（なぜ）・how（どうやって）。",ex:[["**Where** are your socks?","靴下どこ？"],["**What** do you want to eat?","なに食べたい？"]],p:"文のいちばん頭。そのうしろは質問の形（are you、do you）。",k:"答えが Yes / No じゃない質問に使います。",v:0},
+{n:"接続詞",r:"せつぞくし",s:"言葉と言葉、文と文をつなぐ言葉",d:"and（そして）・but（でも）・so（だから）・because（〜だから）・when（〜のとき）・if（もし〜なら）など。",ex:[["Brush your teeth, **and** go to bed.","歯みがきして、寝ようね"],["Wear your coat **because** it's cold.","寒いからコート着てね"]],p:"つなぐものの間。because・when・if は文の頭にも置けます。",k:"but で「でも」、so で「だから」と覚えると会話がつながります。",v:0},
+{n:"比較",r:"ひかく",s:"2つ以上をくらべる言い方",d:"-er than（〜より）、the -est（いちばん）、as 〜 as（〜と同じくらい）。長い単語は more・most を使います。",ex:[["You're **taller than** last year!","去年より背が伸びたね！"],["You're **the fastest**!","いちばん速いね！"]],p:"be動詞のうしろ（taller than）や動詞のうしろ（run faster）。",k:"短い単語は er・est、長い単語（beautiful など）は more・most。",v:13},
+{n:"関係代名詞",r:"かんけいだいめいし",s:"名詞をうしろから説明する、長めの形容詞",d:"「きみが好きな本」のように、1語では言えない説明を名詞のうしろに付けます。人なら who、ものなら which、どちらにも that が使えます。",ex:[["Let's read the book **that** you like.","好きな絵本を読もう"],["She's the girl **who** sits next to you.","となりに座ってる子だね"]],p:"説明したい名詞のすぐうしろ（the book that 〜）。",k:"2つの文（I have a book. You like it.）を1つにつなぐ道具です。",v:14}
+]}
+];
+
+const VIDS=[
+{id:"v1",title:"中学英語完全攻略",by:"イングリッシュおさる",url:"https://www.youtube.com/watch?v=-d-CgIl1ce4",doc:"https://claude.ai/artifact/M4qhzR33B1q7HH81q46aJJ",added:"2026-12-16",ch:[
+{t:"be動詞",x:`覚えるのは4行だけです。「3人称」は考えなくて大丈夫です。
+- I → am
+- you → are
+- I 以外の1人・1つ（he、she、Tom など）→ is
+- 2人以上・2つ以上（we、they など）→ are
+**否定文（✕）**：be動詞のすぐうしろに not。I'm happy. → I'm not happy.
+**疑問文（？）**：be動詞を文のいちばん前へ。最後に「?」をつける。You are happy. → Are you happy?
+> Are you sleepy?｜眠い？`},
+{t:"一般動詞（現在）",x:`be動詞以外の動詞（like、play など）はぜんぶ一般動詞です。ここも3人称は忘れて、be動詞と同じ形で覚えます。
+- I・you・2人以上 → 動詞はそのまま
+- それ以外の1人・1つ → 動詞に s（be動詞で is を使う主語、と考えてもOK）
+## s の付け方
+- 基本は s：plays
+- o・s・sh・ch で終わる → es：goes, misses, finishes, teaches
+- 子音＋y で終わる → y を i にして es：studies, tries, cries
+## 否定文・疑問文
+「隠れている do / does が出てくる」と覚えます。
+- 否定：I do not play soccer. 主語が1人・1つなら does not。does が s を持っていくので、動詞は原形に戻る：He does not play soccer.
+- 疑問：do / does を文のいちばん前へ。Do you like soccer? / Does he play soccer?
+- do は普段も隠れていて、I do play soccer.（本当にやるんだよ）のように強調で出てくることもあります。
+> Do you want a story?｜お話、聞きたい？`},
+{t:"過去形",x:`## be動詞
+- am・is → was
+- are → were
+- 否定・疑問は現在形と同じ作り方：I was not happy. / Were you happy?
+## 一般動詞
+- 規則変化：最後に ed をつける（played）。ほとんどの動詞はこちら
+- 不規則変化：形がバラバラ（meet → met）。3つとも同じ「AAA型」、2番目だけ違う「ABA型」、2番目と3番目が同じ「ABB型」（bring – brought – brought）、全部違う「ABC型」（speak – spoke – spoken）がある
+## 否定文・疑問文
+do / does の「did バージョン」と覚えます。did が出てくると動詞は原形に戻ります。
+- I did not play soccer.
+- Did you play soccer?
+> Did you brush your teeth?｜歯みがきした？`},
+{t:"前置詞①：on・off・in・at",x:`前置詞は日本語訳で覚えず、1つのイメージから意味を広げます。
+- **on＝くっついている**：上でも下でも横でもいい（壁にとまっている蚊）。目に見えないものにくっつくと「ずっと続いている」：on business（仕事中）、on duty（勤務中）、on holiday（休暇中）、talk on（話し続けた）。気持ちがくっつく：depend on（頼る）。出来事どうしがくっつく：on arriving（着くとすぐに）。turn on も電気の回線がくっつくから
+- **off＝完全に離れている**：turn off。くっついたり離れたりで on and off（時々）
+- **in＝立体的に囲まれている**：広さは関係ない。something in my eye（目の中に何か）、in love（恋にどっぷり）、get in a car（車の中に囲まれる）
+- **at＝地図上の点**：広さは関係ない。look at me（私を点として見て）
+## at と in と on の違い
+- at は2次元の点、in は3次元の中。at the station は駅のあたり、in the station は駅の構内
+- on は「くっついているかどうか」。get on a bus / on a bike は乗り物にくっついて乗る感じ
+- どれを使うかは理屈より、話し手がどう感じているかで決まる
+## 時間
+- at：動かない点 → at 7, at noon, at night
+- in：幅のある期間 → in March, in summer
+- on：曜日・日付。毎日の生活がくっついている → on Sunday
+- in 10 minutes＝10分後。「10分以内」は within 10 minutes。in は期間の終わりに、within は期間の中に目が向いている
+> Turn off the light.｜電気消すよ`},
+{t:"前置詞②：for・to・by・with・of・from",x:`- **for＝何かに向かっている（矢印）**：到着は含まない。look for（目線が向かう→探す）、the train for Tokyo、left for Tokyo（東京に向けて出発）、for you。「代わりに」から交換の意味にも：bought this ring for 1,000 dollars（1000ドルで買った）。向いている範囲で見ると「〜にしては」：She looks young for her age.
+- **to＝到達する**：着くところまで含む。went to Tokyo。距離は関係ない。bored to death（死ぬほど退屈）。five to six＝5分が6時に到達＝5時55分
+- **by＝近く・そば**：Stand by me、by the way（道のそばにそれる→ところで）、by car（いつも近くにある手段。a はつけない）。受け身の by は、近くに寄られる側が中心なので強調される
+- **with＝つながっている**：もとは「対立・方向」の意味で、satisfied with（〜に満足）、strict with children（子どもに厳しい）はその名残。一方通行・一緒に仲良く・一緒でも仲が悪い（fought with my friend）の3つがある。道具：with chopsticks。持っている：a woman with long blonde hair、I have no money with me（今手元にない）
+- **of＝離れているけどつながっている**：一部分と分離の両方。the last chapter of the book。This chair is made of wood（もとは木の一部なので材質が変わらない）。independent of parents（親から離れて自立）
+- **from＝起点から離れる**：出発点に目がある。live far from school。Cheese is made from milk（工程を経て見た目が変わった原料）
+## by と until
+- by 7＝7時の近くならいつでも＝7時までに
+- until 7＝7時までずっと。until Wednesday は水曜を含まないこともある
+> I'm here with you.｜そばにいるよ`},
+{t:"名詞：数えられる・数えられない、the",x:`数えられない名詞は「具体的な決まった形がないもの」です。
+- 頭の中に形が浮かばない：information, water
+- 手でつかめない・目に見えない：steam, happiness
+- 切っても同じもの：cheese, beef, ice
+- まとめた呼び方：baggage, money（数えるのはお札やコイン）
+## 逆算思考
+単語で決まるのではなく、a や s がつくかどうかで意味が決まります。
+- kindness＝優しさ（ぼんやり）／a kindness＝親切な1つの行為
+- a cold（風邪）、a break（休憩）は始まりと終わりがあるので数える
+- time＝時間／times＝区切られた時間＝時代
+## 数えられる名詞に a も s もつかない時
+「量」か「目的」です。
+- 量：an apple（丸ごと1個）／apple（ジュースやサラダの中のリンゴ）、a chicken（鶏1羽）／chicken（鶏肉）
+- 目的：go to school（勉強しに行く）、go to bed（寝る）、go to church（祈る）、by bus（バスという手段）
+## the＝話し手が「これ、わかるよね」と思っているもの
+- the sun, the moon, the piano
+- 「前に出た名詞だから」ではなく「お互いにわかるはずだから」the がつく
+> Let's go to bed.｜寝よう`},
+{t:"代名詞：it と one",x:`it＝その場にいる人が「何の話か」共通にわかるもの。「それは」と訳すとは限りません。
+- It's sunny.（天気）／It's Sunday.（曜日）／It's eight.（時間）
+- 6章の the の「お互いにわかる」と感覚が似ている
+## it と one の違い
+- I lost my key. I found it.＝なくしたその鍵そのものを見つけた
+- I lost my key. I have to buy one.＝同じ「鍵」だけど別の鍵を買う
+> Where's your teddy? Oh, I found it!｜くまちゃんどこ？あ、見つけた！`},
+{t:"現在形",x:`現在形＝過去・現在・未来でいつも起こる、安定していること。「今まさにしている」は進行形です。
+- I go to school.／The earth goes around the sun.
+- He is a teacher.（今の職業）
+- I play soccer.（趣味や仕事として、けっこう本気でやっている響き）
+- The bus comes at five.（未来っぽく見えるけど「いつも5時に来る」と言っているだけ）
+- マジックの実演や道案内も「いつも変わらない」から現在形
+- I feel cold in bed at night.（夜のベッドはいつも寒い）
+「習慣」「不変の真理」「未来の代わり」などの用法名は覚えなくてOK。本質から文脈に当てはめれば説明がつきます。
+> We go to bed at eight.｜うちは8時に寝るよ`},
+{t:"現在進行形",x:`進行形にできるのは「すぐに始めたりやめたりできる意味」を持つ動詞です。動詞そのものではなく、その意味を見ます。
+- have（食べる）→ 途中でやめられるので I'm having lunch. はOK
+- know（知っている）→ 急に知ったり知らなくなったりできないので進行形にしない
+- think（考える）→ 途中でやめられるので I'm thinking. はOK
+## 本質は「一時的な状態」
+- I live in Japan.（ずっと住んでいる）／I'm living in Japan.（出張や旅行で一時的に住んでいる）
+- He is kind.（性格が優しい）／He is being kind.（今日はやけに優しい）
+- 止まる・死ぬのような一瞬の動詞は「〜しかけている」：The train is stopping.（止まりかけている）、He is dying.（死にかけている）
+- 近い未来：I'm going to Osaka tomorrow.（チケットや荷造りなど、準備がもう進んでいる）
+> Shh, your brother is sleeping.｜しーっ、お兄ちゃん寝てるよ`},
+{t:"現在完了形",x:`have＋過去分詞＝過去に起きたことを今持っている。目線は「今」にあります。
+- 今こうなっている理由を遠回しに言える。テレビを見ていて注意されたら I've finished my homework.（宿題終わったよ→だから見てる）
+- I caught a cold.＝過去に風邪をひいた（今とは関係ない）／I've caught a cold.＝風邪をひいて今つらい
+- I lost my key.＝過去になくした／I've lost my key.＝なくして今もない（だから探している）
+- I've worked hard.＝すごく働いた（だから今疲れている）
+- 目線が今なので yesterday など過去を表す言葉とは一緒に使わない
+- 「継続・完了・結果・経験」の用法名は覚えなくていい
+日本語の「風邪ひいた」は過去の話にも今の話にも使えますが、英語は過去形と現在完了形で使い分けます。
+## 過去完了・未来完了
+現在完了の目線を過去や未来にずらしただけです。
+- 過去完了：The train had already left (when I got to the station).＝駅に着いた時には、もう出ていた。出来事を順に並べるだけなら過去形でいい
+- 未来完了：I will have finished my homework by tomorrow.＝明日には終わってる（だから遊べる）
+> I've turned off the TV. Let's go to bed.｜テレビ消したよ。寝よう`},
+{t:"助動詞",x:`助動詞＝話し手の気持ち（主観）。have to や be going to などの言い換え表現は客観です。
+- **will＝確実にする**（話し手の中で100%）：This train will arrive at Osaka. 意志、推量、習慣、習性（Boys will be boys.）、法則（Oil will float on water.）、拒絶（She won't do anything.）もこれ1つで説明できる。未来形ではない：He will be in Tokyo by now.（今ごろ東京にいるはず）
+- **can＝ポテンシャル**（いつでも起こりうる）：I can speak English.／It can be hot.（暑くなることもある）／That can't be true.（本当のはずがない）／You can use my pen.（使っていいよ）
+- **must＝強いプレッシャー**：I must go home.（帰らないと）／He must be rich.（そう考えざるを得ない→お金持ちに違いない）／You must not use this.（使ってはいけない）
+- **have to＝客観的な必要性**：You don't have to use this.（使う必要はない）。must には過去形がないので、過去は had to
+- **may＝50%**：It may rain.／May I sit here?（目上に丁寧に許可をもらう）。You may smoke here. は上から目線になる。may not＝禁止
+- **shall＝天や神の意志**：Shall we dance?（〜しませんか、丁寧）
+- **should＝shall の過去形**：仮定法なのでやわらかく「本来なら〜するのが当然」。You should stop smoking.（やめたほうがいい）／He should arrive at eight.（着くはず）
+## will と be going to
+- It will rain tomorrow.＝根拠はなく自分でそう思っている
+- It's going to rain.＝雲を見て、客観的にそう判断している
+- 遊びに誘われて断る時、I'll practice soccer. だと今思いついた言い訳に聞こえる。I'm going to practice soccer. なら前からの予定
+could や might の過去形は「気持ちの距離感」で、高校の仮定法につながります。
+> Shall we read a book?｜絵本読もうか`},
+{t:"to不定詞と動名詞",x:`to不定詞＝未来志向（前置詞 to と同じ「向かう」イメージ）。動名詞（-ing）＝過去志向・マイナスのイメージ。
+## to を取る動詞（これからすること）
+- want, plan, try, hope, promise, manage, decide, expect, refuse, hesitate, fail
+- 過去形の文でも、その時点から見て未来なら to：I promised to make you happy.
+## -ing を取る動詞（もうやっていること・マイナス）
+- 何度もやっている：practice, enjoy
+- 頭の中で考える：imagine, consider
+- やめる：stop, quit, give up
+- マイナス：avoid, mind, escape, miss, put off
+- やってみてからすすめる：recommend, suggest
+- 判断は文全体ではなく動詞だけで見る（I want to avoid taking risks. でも avoid の後は -ing）
+## 意味が変わる動詞
+- remember to〜＝これからすることを覚えておく／remember 〜ing＝したことを覚えている
+- forget to〜＝するのを忘れる／forget 〜ing＝したことを忘れる
+- try to open＝開けようとした／try opening＝試しに開けてみた
+- regret to say＝残念ながら言う／regret hitting you＝殴ったことを後悔している
+- 「これから」と「マイナス」が混ざる時は、to が使われていれば「これから」が優先されている
+> Stop jumping on the bed.｜ベッドで跳ねるのやめて`},
+{t:"比較",x:`文字起こしでは、この章の始まり（as 〜 as の説明の入り）が一部抜けていました。拾えた範囲でまとめています。
+## as 〜 as は記号で覚える
+- as 〜 as＝A ≧ B（同じか、それ以上）：She is as tall as him.
+- not as 〜 as＝A ＜ B（〜ほど…ない）：She isn't as tall as him.＝彼ほど背が高くない
+## 比較級（〜より）
+- 見た目が短い単語は er、長い単語は more。「〜より」は than
+- She is taller than him.／English is more difficult than Japanese.
+- I run faster than him.（fast は run を説明する副詞）
+## 最上級（いちばん）
+- the -est／the most：I'm the tallest in my class.／This temple is the most beautiful in Japan.
+- the がつくのは「いちばん」は話し手と聞き手で共通にわかるから：Mt. Fuji is the highest mountain in Japan.
+> Your blanket is bigger than mine.｜きみの毛布、パパのより大きいね`},
+{t:"関係代名詞",x:`関係代名詞＝長めの形容詞です。名詞をうしろから説明しているだけです。
+- a blue pen の blue と同じ役目。「東京に住んでいる」を1語で言える形容詞がないので、関係代名詞を使ってうしろから説明する
+## 作り方は2ステップ
+1. 2つの文で同じ人・ものを指している語を消して、関係代名詞にする
+2. その文を、説明したい名詞のすぐうしろにつなげる
+- I have a son. He lives in Tokyo. → I have a son who lives in Tokyo.（he が who に変わる＝主格）
+- This is the bag. I bought it yesterday. → This is the bag which I bought yesterday.（it が which に変わる＝目的格。人以外なので which）
+- 説明される名詞（a son や the bag）を「先行詞」と呼ぶ
+- 役目は2文を1文にしてスマートにすること。「息子がいます。彼は東京に住んでいます」は子どもの作文っぽくなる
+※ 2つ目の例の「昨日買ったもの」は、文字起こしで名詞が聞き取れなかったので bag にしています。
+> Let's read the book which you like.｜好きな絵本を読もう`}
+]}
+];
+
+const e2=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inl=s=>e2(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function md(x){
+  let h="",list=null;
+  const close=()=>{if(list){h+=`</${list}>`;list=null}};
+  for(const raw of x.split("\n")){
+    const l=raw.trim();if(!l)continue;let m;
+    if(l.startsWith("## ")){close();h+=`<h4>${inl(l.slice(3))}</h4>`}
+    else if(l.startsWith("- ")){if(list!=="ul"){close();h+="<ul>";list="ul"}h+=`<li>${inl(l.slice(2))}</li>`}
+    else if((m=l.match(/^\d+\. (.*)$/))){if(list!=="ol"){close();h+="<ol>";list="ol"}h+=`<li>${inl(m[1])}</li>`}
+    else if(l.startsWith("> ")){close();const [en,ja]=l.slice(2).split("｜");h+=`<div class="home"><span class="glab">家で使うなら</span><span class="e" lang="en">${inl(en)}</span>${ja?`<span class="j">${inl(ja)}</span>`:""}</div>`}
+    else{close();h+=`<p>${inl(l)}</p>`}
+  }
+  close();return h;
+}
+const allBtns=`<div class="gbar"><button type="button" data-gall="open">すべて開く</button><button type="button" data-gall="close">すべて閉じる</button></div>`;
+
+const G=document.getElementById("pGram");
+G.innerHTML=`<div class="lead">
+  <p>英語の文は、だいたい「だれが → する → なにを → どこで・いつ」の順に並びます。日本語と違って、動詞（する）が2番目に来ます。</p>
+  <div class="smap"><span lang="en">I<small>だれが＝主語</small></span><span lang="en">read<small>する＝動詞</small></span><span lang="en">a book<small>なにを＝名詞</small></span><span lang="en">to you<small>だれに＝前置詞＋代名詞</small></span><span lang="en">every night.<small>いつ＝副詞のかたまり</small></span></div>
+  <p class="sub">（毎晩きみに本を読むよ）</p>
+  <p>下のことばを押すと、意味・家で言う例文・置く場所が開きます。</p>
+  <div class="gidx">${GRAM.flatMap(g=>g.items).map(t=>`<button type="button" data-gj="${e2(t.n)}">${e2(t.n)}</button>`).join("")}</div>
+</div>${allBtns}`+GRAM.map(g=>`<h2>${e2(g.g)}</h2>`+g.items.map(t=>`<details class="gt" id="g-${e2(t.n)}"><summary><b>${e2(t.n)}</b><span class="ruby">${e2(t.r)}</span><span class="one">${inl(t.s)}</span></summary><div class="gbody"><p>${inl(t.d)}</p>${t.ex.map(([en,ja])=>`<div class="gex"><div class="e" lang="en">${inl(en)}</div><div class="j">${e2(ja)}</div></div>`).join("")}<p><span class="glab">どこに置く？</span>${inl(t.p)}</p><p><span class="glab">見分け方・コツ</span>${inl(t.k)}</p>${t.v?`<button type="button" class="gvl" data-go="v1/${t.v}">動画まとめの ${t.v}章を見る</button>`:""}</div></details>`).join("")).join("");
+
+const V=document.getElementById("pVid");
+V.innerHTML=`<div class="lead"><p>見た動画のまとめを章ごとに見られます。新しい動画のまとめを送ってもらえれば、ここに足していきます。</p></div>${allBtns}`+VIDS.map(v=>`<div class="vhead"><h2>${e2(v.title)}</h2><div class="sub">${e2(v.by)}・${e2(v.ch.length)}章・${e2(v.added)} 追加</div><div class="vlinks"><a href="${e2(v.url)}" target="_blank" rel="noopener">動画を開く</a><a href="${e2(v.doc)}" target="_blank" rel="noopener">元のまとめを開く</a></div></div>`+v.ch.map((c,i)=>`<details class="gt" id="ch-${e2(v.id)}-${i+1}"><summary><b>${i+1}. ${e2(c.t)}</b></summary><div class="gbody vbody">${md(c.x)}</div></details>`).join("")).join("");
+
+const navBtns=document.querySelectorAll(".pnav button");
+function go(p,target){
+  document.body.dataset.page=p;
+  navBtns.forEach(b=>b.setAttribute("aria-current",b.dataset.p===p?"page":"false"));
+  if(target){const d=document.getElementById(target);if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"});return}}
+  const nav=document.querySelector(".pnav");if(window.scrollY>nav.offsetTop)nav.scrollIntoView({block:"start"});
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-p],button[data-go],button[data-gj],button[data-gall]");if(!b)return;
+  if(b.dataset.p){go(b.dataset.p);return}
+  if(b.dataset.go){const [v,c]=b.dataset.go.split("/");go("vid",`ch-${v}-${c}`);return}
+  if(b.dataset.gj){go("gram",`g-${b.dataset.gj}`);return}
+  if(b.dataset.gall){b.closest(".pg").querySelectorAll("details.gt").forEach(d=>d.open=b.dataset.gall==="open")}
+});
+document.body.dataset.page="main";
+}
+</script>
+<button id="toTop" type="button" aria-label="トップに戻る">↑ トップ</button>
+<script>document.getElementById("toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}))</script>
+</body>
+</html>
