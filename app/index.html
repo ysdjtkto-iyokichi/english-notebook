@@ -667,10 +667,17 @@ function ghParse(res){
   if(text===null&&plain.length===1)text=plain[0];
   return {text,sha};
 }
-async function ghRead(m,p){
+async function ghRead(m,p,canMiss){
   let res;
   try{res=await m.callTool(GH,"get_file_contents",{owner:GH_OWNER,repo:GH_REPO,path:p},{cache:false})}
-  catch(e){if(e&&e.code==="tool_error"&&/not found|404/i.test(String(e.message||"")))return {text:null,sha:""};throw e}
+  catch(e){
+    const t=String(e&&e.message||"");
+    if(e&&e.code==="tool_error"&&/404|not found/i.test(t)){
+      if(canMiss&&!/repository info|default branch/i.test(t))return {text:null,sha:""};
+      const x=new Error(`GitHubコネクタから、リポジトリ ${GH_REPO} か ${p} が見えません。リポジトリへのアクセスが許可されているか確かめてください（GitHubの答え：${t.slice(0,160)}）`);x.code="gh_tool_missing";throw x;
+    }
+    throw e;
+  }
   const f=ghParse(res);
   if(f.text===null){const e=new Error(`GitHubの ${p} の中身を読み取れなかったので、同期を止めました`);e.code="gh_bad_json";throw e}
   return f;
@@ -689,8 +696,8 @@ async function ghSync(manual){
     const m=await ghMcp();
     if(!m){ghSay("この表示ではGitHubにつなげません。claude.aiの中で開いてください");return}
     await ghLoadTools(m);
-    const fc=await ghRead(m,GH_FILES.cards);
-    const [fr,fd,fs]=await Promise.all([GH_FILES.review,GH_FILES.deleted,GH_FILES.settings].map(p=>ghRead(m,p)));
+    const fc=await ghRead(m,GH_FILES.cards,false);
+    const [fr,fd,fs]=await Promise.all([GH_FILES.review,GH_FILES.deleted,GH_FILES.settings].map(p=>ghRead(m,p,true)));
     const pj=(f,d,p,ok)=>{if(f.text===null)return d;let v;try{v=JSON.parse(f.text)}catch(e){v=undefined}if(!ok(v)){const x=new Error(`GitHubの ${p} がJSONとして読めないので、同期を止めました。GitHubで直してから「GitHubから読み込む」を押してください`);x.code="gh_bad_json";throw x}return v};
     const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
     const gC=pj(fc,[],GH_FILES.cards,Array.isArray),gR=pj(fr,{},GH_FILES.review,isObj),gD=pj(fd,[],GH_FILES.deleted,Array.isArray),gS=pj(fs,{},GH_FILES.settings,isObj);
