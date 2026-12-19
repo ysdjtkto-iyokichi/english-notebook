@@ -686,6 +686,7 @@ async function ghWrite(m,files,msg,shas){
   if(ghTools.has("push_files")){await m.callTool(GH,"push_files",{owner:GH_OWNER,repo:GH_REPO,branch:GH_BRANCH,files,message:msg},{cache:false});return}
   for(const f of files)await m.callTool(GH,"create_or_update_file",{owner:GH_OWNER,repo:GH_REPO,branch:GH_BRANCH,path:f.path,content:f.content,message:msg,...(shas[f.path]?{sha:shas[f.path]}:{})},{cache:false});
 }
+
 function ghSoon(ms){clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghSync(false),ms||1500)}
 function ghDirty(){try{localStorage.setItem("eigo.ghDirty","1")}catch(e){}}
 async function ghSync(manual){
