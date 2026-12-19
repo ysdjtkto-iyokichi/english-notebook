@@ -101,16 +101,61 @@ a は「1つの、どれでもいい」。母音（ア・イ・ウ・エ・オ�
 
 **ひとことで:** 名詞の前に置いて場所・時間・相手を表す言葉
 
-日本語の「〜に」「〜で」「〜と」は名詞のうしろに付きますが、英語は前に置きます。on・in・at・with・for・to などです。
+日本語の「〜に」「〜で」「〜と」は名詞のうしろに付きますが、英語は前に置きます。日本語訳で覚えず、1つのイメージから意味を広げます。
 
 - It's **in** the box. … 箱の中にあるよ
 - Come **with** me. … いっしょに来て
 
 **どこに置く？** 名詞（代名詞）のすぐ前（in the box、with me）。
 
-**見分け方・コツ:** 日本語訳で覚えず、イメージで覚えます（on＝くっついている、in＝囲まれている）。
+**見分け方・コツ:** イメージで覚えます（on＝くっついている、in＝囲まれている、at＝点）。44個のコアイメージ一覧です。
 
-動画まとめ: ../videos/v1.md の 4章
+- **on**＝くっついている（上・横・下でも、接していれば on）：Your cup is on the table.（コップはテーブルの上だよ）
+- **off**＝くっついていたものから完全に離れている：Take your shoes off.（くつ脱いでね）
+- **in**＝立体的に囲まれている・中に入っている：It's in the box.（箱の中にあるよ）
+- **at**＝地図上の点のように、場所を点として見る：Look at me.（こっち見て）
+- **for**＝何かに向かっている（到着は含まない）：This is for you.（これはあなたにだよ）
+- **to**＝向かって、到達するところまで含む：Let's go to the park.（公園に行こう）
+- **by**＝近く・そばにある（手段や期限にも広がる）：Sit by me.（そばに座って）
+- **until**＝その時までずっと続く：Wait until I come back.（戻るまで待っててね）
+- **as**＝〜として・〜のように（同じ立場に置く）：Use this as a cup.（これをコップとして使おう）
+- **with**＝つながっている・一緒にいる：Come with me.（いっしょに来て）
+- **of**＝離れているけど一部はつながっている：A piece of bread.（パンひとかけら）
+- **from**＝起点から離れる（出発点に目がある）：We came from home.（おうちから来たよ）
+- **up**＝上へ向かう・最後までやり切る感じ：Stand up, please.（立ってね）
+- **down**＝下へ向かう・落ち着く感じ：Sit down, please.（座ってね）
+- **above**＝上にある（くっついていない）：The moon is above us.（お月さまが上にあるよ）
+- **below**＝下にある（くっついていない）：The cat is below the table.（ねこがテーブルの下にいるよ）
+- **over**＝上を覆う・向こう側へ越える：Put the blanket over you.（毛布をかけてね）
+- **under**＝下にあって覆われている：It's under the bed.（ベッドの下にあるよ）
+- **about**＝まわりを回る・〜について：Tell me about your day.（今日のこと教えて）
+- **around**＝まわりをぐるっと囲む・あちこち：Look around.（まわりを見てごらん）
+- **into**＝外から中へ入っていく動き：Put it into the box.（箱の中に入れて）
+- **out**＝中から外へ出ていく：Let's go out.（お外に行こう）
+- **through**＝中を通り抜ける：Walk through the door.（ドアを通ってね）
+- **across**＝横切って向こう側へ渡る：Walk across the street with me.（いっしょに道を渡ろう）
+- **along**＝線に沿って進む：Walk along this line.（この線に沿って歩いて）
+- **between**＝2つのものの間にある：Sit between us.（私たちの間に座って）
+- **among**＝たくさんのものの中に混じっている：Find it among the toys.（おもちゃの中から探して）
+- **during**＝ある期間のあいだずっと：Be quiet during the story.（お話の間は静かにね）
+- **against**＝押し合う・反対向きにぶつかる：Lean against the wall.（壁にもたれてね）
+- **away**＝離れたところへ・遠ざかる：Put it away.（片付けてね）
+- **beyond**＝境界を越えた向こう側：Beyond the river.（川の向こうだよ）
+- **after**＝うしろに続く・〜のあとで：After dinner, let's read a book.（ごはんのあと、本読もう）
+- **before**＝前に来る・〜の前に：Wash your hands before dinner.（ごはんの前に手洗おう）
+- **beside**＝すぐ横・そばにいる：Sit beside me.（横に座って）
+- **besides**＝それに加えて・〜のほかに：Besides milk, do you want water?（牛乳のほかに、お水もいる？）
+- **aside from**＝〜は別として・〜を除いて：Aside from that, are you okay?（それは置いといて、大丈夫？）
+- **apart from**＝〜から離れて・〜を除いて：Apart from this, everything is ready.（これ以外は準備できたよ）
+- **without**＝〜なしで・持たずに：Don't go out without shoes.（くつなしで外に行かないで）
+- **within**＝範囲の中に収まっている：Stay within the room.（お部屋の中にいてね）
+- **toward**＝〜の方を向いて進む（到着は含まない）：Walk toward me.（こっちに向かって歩いて）
+- **since**＝ある時点から今まで続いている：Since morning, you've played a lot.（朝からいっぱい遊んだね）
+- **according to**＝〜によると（情報の出どころ）：According to the book, it's a dog.（本によると、犬だって）
+- **due to**＝〜が原因で（予定・理由）：Due to the rain, we'll stay home.（雨だから、おうちにいよう）
+- **owing to**＝〜が原因で（due to とほぼ同じ）：Owing to the snow, school is closed.（雪で学校はお休みだよ）
+
+動画まとめ: ../videos/v3.md（前置詞44選）、../videos/v1.md の 4章・5章
 
 ## 動詞のまわり
 
@@ -143,6 +188,22 @@ am・is・are（過去は was・were）。主語と、うしろの言葉をイ�
 **見分け方・コツ:** 質問や「〜しない」で do・does・did が出てきたら、動詞は原形に戻ります。
 
 動画まとめ: ../videos/v1.md の 2章
+
+### 基本動詞（きほんどうし）
+
+**ひとことで:** go・come・get・make など、毎日いちばんよく使う動詞
+
+日本語訳をたくさん覚えるより、1つのイメージから意味を広げると使いやすくなります。go は離れていく、come は近づいてくる、get は手元に来る、make は力を入れて作る、という中心の絵です。
+
+- Let's **go** home. … おうちに帰ろう
+- **Get** your shoes. … くつ取ってきて
+- Let's **make** a tower. … 塔を作ろう
+
+**どこに置く？** 一般動詞と同じで、主語のすぐうしろ。「〜して」と頼むときは文の頭に来ます（Get your shoes.）。
+
+**見分け方・コツ:** 訳がたくさんあっても、イメージは1つです。新しい使い方に出会ったら「中心の絵からどう広がったか」を考えると推測できます。50個のイメージと家で使える例文は動画まとめにあります。
+
+動画まとめ: ../videos/v2.md（基本動詞50選）
 
 ### 原形（げんけい）
 
