@@ -122,8 +122,8 @@ details li{font-size:14px}
 .pnav button{flex:1 1 0;border:0;background:none;white-space:nowrap;font-weight:600}
 .pnav button[aria-current=page]{background:var(--acc);color:#fff}
 .pg{display:none}
-body[data-page=gram] #pGram,body[data-page=vid] #pVid{display:grid;gap:10px}
-body[data-page=gram] :is(#add,.bar,#list,footer),body[data-page=vid] :is(#add,.bar,#list,footer){display:none}
+body[data-page=gram] #pGram,body[data-page=vid] #pVid,body[data-page=how] #pHow{display:grid;gap:10px}
+body[data-page=gram] :is(#add,.bar,#list,footer),body[data-page=vid] :is(#add,.bar,#list,footer),body[data-page=how] :is(#add,.bar,#list,footer){display:none}
 .pg h2{font-size:18px;margin:14px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink)}
 .pg p{margin:0}
 .pg .sub{font-size:13.5px;color:var(--sub)}
@@ -171,7 +171,7 @@ details.gt{padding:0;border-radius:14px}
   </div>
 </header>
 
-<nav class="pnav" aria-label="ページ"><button type="button" data-p="main" aria-current="page">単語帳</button><button type="button" data-p="gram" aria-current="false">文法のことば</button><button type="button" data-p="vid" aria-current="false">動画まとめ</button></nav>
+<nav class="pnav" aria-label="ページ"><button type="button" data-p="main" aria-current="page">単語帳</button><button type="button" data-p="gram" aria-current="false">文法のことば</button><button type="button" data-p="vid" aria-current="false">動画まとめ</button><button type="button" data-p="how" aria-current="false">勉強方法</button></nav>
 
 <section id="add" aria-label="追加">
   <label for="q">英語か日本語を一つ入れると、意味・読み方・型・例文などを自動で埋めます</label>
@@ -204,6 +204,54 @@ details.gt{padding:0;border-radius:14px}
 
 <section id="pGram" class="pg" aria-label="文法のことば"></section>
 <section id="pVid" class="pg" aria-label="動画まとめ"></section>
+<section id="pHow" class="pg" aria-label="勉強方法">
+  <div class="lead vbody">
+    <h4>目的</h4>
+    <ul>
+      <li>NBAの実況を聞けるようになる</li>
+      <li>カタカナ英語ではなく、アメリカ英語の音で覚える。文の形は文法で覚えて、実際の音をその上に重ねる</li>
+    </ul>
+  </div>
+  <h2>本の順番</h2>
+  <div class="lead vbody">
+    <p class="sub">文法 → 単語 → 発音の順に、高速で何周も回します</p>
+    <ol>
+      <li><b>『中学英語をもう一度ひとつひとつわかりやすく』</b>を流して3周。例文は1回声に出すだけ。分かるところは飛ばす。「なんで？」と引っかかったところに印を付ける</li>
+      <li><b>『世界一わかりやすい中学英語の授業』</b>でルールの「なぜ」を理解する。印を付けたところを重点的に</li>
+      <li><b>『DataBase 3300』</b>を高速で回す。1語ずつ覚え込まず、見出し語・意味・例文をさっと見て、音声を聞いて次へ。分からない語に印を付け、2周目からは印の語を中心に</li>
+    </ol>
+  </div>
+  <h2>毎日やること</h2>
+  <div class="lead vbody">
+    <ul>
+      <li>単語帳サイトに登録する</li>
+      <li>単語帳の「今日の復習」をする</li>
+    </ul>
+    <p class="sub">2026年12月19日から、本と並行して続けます</p>
+  </div>
+  <h2>パス単3級</h2>
+  <div class="lead vbody">
+    <ul>
+      <li>パラパラめくるだけ。訳は完璧に覚えなくていい</li>
+      <li>1周目は赤字の訳とイメージを見る</li>
+      <li>形が変わる訳（例：look at／look＋様子／look like）は覚える。言い換えだけの訳は飛ばす</li>
+    </ul>
+  </div>
+  <h2>動画とNBA</h2>
+  <div class="lead vbody">
+    <ul>
+      <li>Peppa Pig・Daniel Tiger は今は置いておいて、本に集中する</li>
+      <li>文法と単語が1周したら、短いNBAハイライトの実況を聞く練習を足す</li>
+    </ul>
+  </div>
+  <h2>writing練習</h2>
+  <div class="lead vbody">
+    <ul>
+      <li>Claudeの「英語学習」チャンネルで、その日読んだ文法の単元を言うと、その単元を使った家の一言の問題が出る</li>
+    </ul>
+  </div>
+  <p class="sub">2026年12月19日の時点のメモです</p>
+</section>
 
 <footer>
   <details>
