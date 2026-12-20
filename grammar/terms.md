@@ -350,6 +350,19 @@ what（なに）・where（どこ）・who（だれ）・when（いつ）・why�
 
 **どこに置く？** 文のいちばん頭。そのうしろは質問の形（are you、do you）。
 
+**What と How の境目:** What は「何の〜」と種類を聞き、How は「どのくらい〜」と程度を聞きます。
+
+- **What sports** do you like? … 何のスポーツが好き？
+- **How long** is this movie? … この映画はどのくらい長い？
+- **How old** is Iyori? … Iyoriは何歳？
+
+How のうしろに名詞が来るのは、many と much のときだけです。
+
+- **How many** ＋ 複数形：How many **books** do you have? … 本は何冊ある？
+- **How much** ＋ 数えられない名詞：How much **time** do you have? … 時間はどのくらいある？
+
+数えられない名詞の代表は time（時間）・money（お金）・information（情報）・news（ニュース）・homework（宿題）・advice（助言）です。日本語では数えられそうでも、英語では How much と覚えると安全です。
+
 **見分け方・コツ:** 答えが Yes / No じゃない質問に使います。
 
 ### 接続詞（せつぞくし）
